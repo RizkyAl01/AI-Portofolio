@@ -125,7 +125,7 @@ function formatSkillTier(level) {
 
 export const terminalApp = {
   id: 'terminal',
-  title: 'MS-DOS Prompt',
+  title: 'Command Prompt (cmd.exe) - RizkyOS XP',
   icon: 'dos',
   width: 680,
   height: 470,
@@ -163,7 +163,7 @@ export const terminalApp = {
               spellcheck="false"
               autocapitalize="off"
               autocomplete="off"
-              aria-label="MS-DOS Command Input"
+              aria-label="Command Prompt Input"
             />
           </form>
         </div>
@@ -202,7 +202,7 @@ export const terminalApp = {
     function updatePrompt() {
       const pathStr = getCwdPath();
       promptEl.textContent = `${pathStr}>`;
-      winApi.setTitle(`MS-DOS Prompt - ${pathStr}`);
+      winApi.setTitle(`Command Prompt (cmd.exe) - ${pathStr}`);
       winApi.setStatus(`Ready | ${pathStr} | Theme: ${currentTheme.toUpperCase()} | Type 'help'`);
     }
 
@@ -229,8 +229,8 @@ export const terminalApp = {
     }
 
     function appendBanner() {
-      appendLine('Microsoft(R) RizkyOS 95 [Version 4.00.950]', 'term-bright');
-      appendLine('   (C)Copyright Rizky Alviando Corp 1995-2026.', 'term-dim');
+      appendLine('Microsoft Windows XP [Version 5.1.2600] - RizkyOS XP SP3', 'term-bright');
+      appendLine('(C) Copyright 2001-2026 Rizky Alviando Corp.', 'term-dim');
       appendLine('');
       appendLine("Type 'help' for commands, 'neofetch' for specs, or 'ask <question>' to chat with Rizky AI.");
       appendLine('');
@@ -307,12 +307,12 @@ export const terminalApp = {
         ['ask <question>', 'Live query to RizkyBot AI (POST /api/web-chat)'],
         ['color <theme>', 'Switch color theme: white|green|amber|cyan'],
         ['matrix', 'Toggle Matrix digital rain Easter egg'],
-        ['bsod', 'Trigger classic Windows 95 BSOD gag'],
+        ['bsod', 'Trigger classic Windows XP BSOD gag'],
         ['ver / date', 'Show OS version or current date/time'],
         ['cls / clear', 'Clear terminal screen'],
-        ['exit', 'Close MS-DOS Prompt window'],
+        ['exit', 'Close Command Prompt window'],
       ];
-      appendLine('RIZKYOS 95 - MS-DOS COMMAND REFERENCE', 'term-bright');
+      appendLine('RIZKYOS XP - COMMAND PROMPT REFERENCE', 'term-bright');
       appendLine('='.repeat(62), 'term-dim');
       const lines = rows.map(([cmd, desc]) => `  ${padRight(cmd, 20)} ${desc}`);
       appendPre(lines.join('\n'));
@@ -369,12 +369,13 @@ export const terminalApp = {
         '   ██╔══██╗██║   ██║╚════██║',
         '   ██║  ██║╚██████╔╝███████║',
         '   ╚═╝  ╚═╝ ╚═════╝ ╚══════╝',
-        '       R I Z K Y O S  9 5   ',
+        '       R I Z K Y O S  X P   ',
       ];
       const specs = [
-        `${PROFILE?.handle || 'rizky'}@rizkyos95`,
+        `${PROFILE?.handle || 'rizky'}@rizkyos-xp`,
         '------------------------------------',
-        `OS        : RizkyOS 95 [Version 4.00.950]`,
+        `OS        : RizkyOS XP (Windows XP Pro SP3)`,
+        `Hardware  : 2009 Tower + Layar Cembung CRT`,
         `Host      : ${fullName}`,
         `Role      : ${role}`,
         `Education : ${eduLine}`,
@@ -425,7 +426,7 @@ export const terminalApp = {
       }
       const node = targetStack[targetStack.length - 1];
       if (node.type !== 'folder') {
-        appendLine(`  ${padRight(node.name, 30)} ${padLeft(node.size || '1 KB', 10)}  ${node.date || '1995-08-24'}`);
+        appendLine(`  ${padRight(node.name, 30)} ${padLeft(node.size || '1 KB', 10)}  ${node.date || '2009-08-24'}`);
         return;
       }
 
@@ -433,8 +434,8 @@ export const terminalApp = {
       const children = Array.isArray(node.children) ? node.children : [];
 
       const lines = [
-        ' Volume in drive C is RIZKYOS95',
-        ' Volume Serial Number is 1995-AI95',
+        ' Volume in drive C is RIZKYOS_XP',
+        ' Volume Serial Number is 2009-XP03',
         ` Directory of ${dirPath}`,
         '',
       ];
@@ -443,12 +444,12 @@ export const terminalApp = {
       let fileCount = 0;
 
       if (targetStack.length > 1) {
-        lines.push(`08-24-1995  09:00a    <DIR>          ..`);
+        lines.push(`08-24-2009  09:00a    <DIR>          ..`);
         dirCount++;
       }
 
       for (const item of children) {
-        const dt = padRight(item.date || '08-24-1995', 12);
+        const dt = padRight(item.date || '08-24-2009', 12);
         if (item.type === 'folder') {
           dirCount++;
           lines.push(`${dt}  <DIR>          ${item.name}`);
@@ -530,7 +531,7 @@ export const terminalApp = {
           appendLine(`=== ${PROFILE?.fullName || 'Rizky Alviando'} - CURRICULUM VITAE ===`, 'term-bright');
           cmdWhoami();
           appendLine('');
-          appendLine("Tip: run 'open cv' to view or download the official PDF CV in Acrobat Reader 95.", 'term-dim');
+          appendLine("Tip: run 'open cv' to view or download the official PDF CV in Acrobat Reader XP.", 'term-dim');
           return;
         }
         appendLine(`=== ${node.name} ===`, 'term-bright');
@@ -693,7 +694,7 @@ export const terminalApp = {
       rows.push(
         '============================================================',
         "Tip: Run 'open messenger' to talk live with RizkyBot AI,",
-        "     or 'open guestbook' to sign RizkyBook 95!"
+        "     or 'open guestbook' to sign RizkyBook XP!"
       );
       appendPre(rows.join('\n'));
     }
@@ -889,7 +890,7 @@ export const terminalApp = {
           winApi.os.triggerBSOD();
           break;
         case 'ver':
-          appendLine('RizkyOS 95 [Version 4.00.950] - Surabaya AI Engineer Edition', 'term-bright');
+          appendLine('RizkyOS XP (Windows XP Pro SP3, Version 5.1.2600) - 2009 CRT Edition', 'term-bright');
           break;
         case 'date':
         case 'time': {

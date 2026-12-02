@@ -189,7 +189,7 @@ function getFolderDescription(folderName) {
     return 'Daftar keahlian teknis AI Engineering, Data Engineering, Matematika Terapan, dan Analitik.';
   }
   if (key.includes('game')) {
-    return 'Koleksi aplikasi dan gim klasik yang terpasang di sistem operasi RizkyOS 95.';
+    return 'Koleksi aplikasi dan gim klasik yang terpasang di sistem operasi RizkyOS XP.';
   }
   return 'Direktori utama portofolio Rizky Alviando (AI Engineer & S1 Matematika ITS Cum Laude).';
 }
@@ -301,7 +301,7 @@ async function copyTextToClipboard(text) {
 }
 
 /* ============================================================================
- * 1. WINDOWS 95 / 98 EXPLORER (explorerApp)
+ * 1. WINDOWS XP EXPLORER (explorerApp)
  * ========================================================================== */
 
 export const explorerApp = {
@@ -619,12 +619,25 @@ export const explorerApp = {
       }
 
       previewEl.innerHTML = `
-        <div class="exp-preview-head">
-          <span class="exp-preview-folder-ico">${getIconSVG(folderIcon, 28)}</span>
-          <div class="exp-preview-folder-name">${escapeHtml(folderLabel)}</div>
+        <div class="exp-xp-box">
+          <div class="exp-preview-head">
+            <span class="exp-preview-folder-ico">${getIconSVG(folderIcon, 22)}</span>
+            <div class="exp-preview-folder-name">${escapeHtml(selected ? 'Details' : folderLabel)}</div>
+          </div>
+          <div class="exp-preview-rule" aria-hidden="true"></div>
+          <div class="exp-xp-box-body">
+            ${detailsHtml}
+          </div>
         </div>
-        <div class="exp-preview-rule" aria-hidden="true"></div>
-        ${detailsHtml}
+        <div class="exp-xp-box exp-xp-places">
+          <div class="exp-xp-places-head">Other Places</div>
+          <div class="exp-xp-places-list">
+            <button type="button" class="exp-xp-place-link" data-jump="${escapeHtml(rootName)}">${getIconSVG('computer', 14)}<span>${escapeHtml(rootName)}</span></button>
+            <button type="button" class="exp-xp-place-link" data-jump="${escapeHtml(rootName)}\\Certificates">${getIconSVG('pdf', 14)}<span>Certificates</span></button>
+            <button type="button" class="exp-xp-place-link" data-jump="${escapeHtml(rootName)}\\Projects">${getIconSVG('ie', 14)}<span>Projects</span></button>
+            <button type="button" class="exp-xp-place-link" data-jump="${escapeHtml(rootName)}\\Games">${getIconSVG('game', 14)}<span>Games</span></button>
+          </div>
+        </div>
       `;
     }
 
@@ -905,7 +918,7 @@ export const explorerApp = {
             title: 'About Rizky Explorer',
             icon: 'computer',
             message:
-              'Windows Explorer - RizkyOS 95 Edition\n\nTelusuri seluruh berkas portofolio, sertifikat PDF terverifikasi, studi kasus AI, dan aplikasi di C:\\Rizky.',
+              'Windows Explorer - RizkyOS XP (SP3)\n\nTelusuri seluruh berkas portofolio, sertifikat PDF terverifikasi, studi kasus AI, dan aplikasi di C:\\Rizky.',
             buttons: ['OK']
           });
         }
@@ -998,7 +1011,7 @@ function getReadmeText() {
   const name = PROFILE?.fullName || PROFILE?.name || 'Rizky Alviando';
   return [
     '====================================================================',
-    '  RIZKYOS 95 - README.TXT',
+    '  RIZKYOS XP - README.TXT',
     `  Desktop Portfolio of ${name}`,
     '====================================================================',
     '',
@@ -1178,7 +1191,7 @@ export const notepadApp = {
             ? customTitle.includes('.')
               ? customTitle
               : `${customTitle}.txt`
-            : 'README_RizkyOS95.txt';
+            : 'README_RizkyOS_XP.txt';
         downloadTextFile(fname, getCurrentPlainText());
         winApi?.setStatus?.(`Berhasil mengunduh ${fname}`);
       } else if (act === 'copy-all') {
@@ -1206,10 +1219,10 @@ export const notepadApp = {
         winApi?.close?.();
       } else if (act === 'about') {
         winApi?.os?.showDialog?.({
-          title: 'About Notepad 95',
+          title: 'About Notepad XP',
           icon: 'notepad',
           message:
-            'Notepad - RizkyOS 95\n\nMenampilkan README.txt monospace klasik serta inspeksi file teks dan log di RizkyOS 95.',
+            'Notepad - RizkyOS XP\n\nMenampilkan README.txt monospace klasik serta inspeksi file teks dan log di RizkyOS XP.',
           buttons: ['OK']
         });
       }
@@ -1255,12 +1268,12 @@ export const notepadApp = {
 };
 
 /* ============================================================================
- * 3. ACROBAT READER 95 - PDF VIEWER (pdfViewerApp)
+ * 3. ACROBAT READER XP - PDF VIEWER (pdfViewerApp)
  * ========================================================================== */
 
 export const pdfViewerApp = {
   id: 'pdf-viewer',
-  title: 'Acrobat Reader 95 - PDF Viewer',
+  title: 'Acrobat Reader XP - PDF Viewer',
   icon: 'pdf',
   width: 780,
   height: 580,
@@ -1356,7 +1369,7 @@ export const pdfViewerApp = {
       if (!certObj || !certObj.file) {
         iframeEl.src = 'about:blank';
         verifyBtn.hidden = true;
-        winApi?.setTitle?.('Acrobat Reader 95 - No File');
+        winApi?.setTitle?.('Acrobat Reader XP - No File');
         winApi?.setStatus?.('Tidak ada dokumen PDF dipilih.');
         return;
       }
@@ -1382,7 +1395,7 @@ export const pdfViewerApp = {
       const idx = certs.findIndex((c) => c.file === certObj.file);
       if (idx >= 0) selectEl.value = String(idx);
 
-      winApi?.setTitle?.(`${certObj.title || 'PDF Document'} - Acrobat Reader 95`);
+      winApi?.setTitle?.(`${certObj.title || 'PDF Document'} - Acrobat Reader XP`);
       const meta = [certObj.issuer, certObj.date || certObj.year, certObj.credentialId]
         .filter(Boolean)
         .join(' · ');
@@ -1572,7 +1585,7 @@ export const recycleBinApp = {
         sound.playMessage();
         renderTable();
         winApi?.os?.showDialog?.({
-          title: 'RizkyOS 95',
+          title: 'RizkyOS XP',
           icon: 'info',
           message: `"${item.name}" berhasil di-restore secara aman (production server tetap terlindungi).`,
           buttons: ['OK']

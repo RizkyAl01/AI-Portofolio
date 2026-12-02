@@ -1,5 +1,5 @@
 /**
- * RizkyOS 95 - Catur 95 (Pure Vanilla JS Chess Engine + RizkyBot AI + Win95 UI)
+ * RizkyOS XP - Catur XP (Pure Vanilla JS Chess Engine + RizkyBot AI + Windows XP UI)
  * Zero external dependencies. 100% legal FIDE rules: pins, checks, castling,
  * en passant, promotion picker, checkmate, stalemate, 50-move, insufficient
  * material, and threefold repetition detection.
@@ -1255,12 +1255,12 @@ export const ChessEngine = {
 };
 
 // ============================================================================
-// 5. CATUR 95 - AUTHENTIC WINDOWS 95 APPLICATION MODULE
+// 5. CATUR XP - AUTHENTIC WINDOWS XP APPLICATION MODULE
 // ============================================================================
 
 export const chessApp = {
   id: 'chess',
-  title: 'Catur 95 - Lawan Rizky AI',
+  title: 'Catur XP - Lawan Rizky AI',
   icon: 'chess',
   width: 620,
   height: 500,
@@ -2086,7 +2086,7 @@ export const chessApp = {
     };
 
     const onWindowKeyDown = (e) => {
-      // Only respond when Catur 95 window is focused/active
+      // Only respond when Catur XP window is focused/active
       if (!winApi.el || !winApi.el.classList.contains('is-active')) return;
       if (e.key === 'Escape') {
         if (!promoOverlay.hidden) {

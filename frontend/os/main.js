@@ -1,7 +1,7 @@
 /**
- * RizkyOS 95 - Main Bootstrap & Application Registry
+ * RizkyOS XP - Main Bootstrap & Application Registry
  * Wires the Window Manager, portfolio data, all 14 desktop applications,
- * multi-level Start Menu, initial workspace layout, and URL hash deep-linking.
+ * Windows XP Start Menu, initial workspace layout, and URL hash deep-linking.
  */
 
 import { RizkyOS } from './wm.js';
@@ -43,8 +43,8 @@ const START_MENU = [
     label: 'Programs',
     icon: 'programs',
     children: [
-      { label: 'RizkyBot AI', icon: 'messenger', appId: 'messenger' },
-      { label: 'Internet Explorer', icon: 'ie', appId: 'browser', args: { page: 'home' } },
+      { label: 'Windows Live Messenger (RizkyBot AI)', icon: 'messenger', appId: 'messenger' },
+      { label: 'Internet Explorer 6', icon: 'ie', appId: 'browser', args: { page: 'home' } },
       { label: 'About Me', icon: 'info', appId: 'browser', args: { page: 'about' } },
       {
         label: 'CV Rizky (PDF)',
@@ -59,18 +59,18 @@ const START_MENU = [
         args: { certId: 'portfolio-deck', file: 'assets/certs/Portofolio_ML_AI_Rizky_Alviando.pdf' },
       },
       { label: 'My Computer', icon: 'computer', appId: 'explorer' },
-      { label: 'MS-DOS Prompt', icon: 'dos', appId: 'terminal' },
-      { label: '3D Room', icon: 'room3d', appId: 'room3d' },
+      { label: 'Command Prompt (cmd.exe)', icon: 'dos', appId: 'terminal' },
+      { label: 'Ruang 3D', icon: 'room3d', appId: 'room3d' },
     ],
   },
   {
     label: 'Games',
     icon: 'game',
     children: [
-      { label: 'Ojek Rush 95', icon: 'game', appId: 'ojek-rush' },
-      { label: 'Minesweeper 95', icon: 'minesweeper', appId: 'minesweeper' },
-      { label: 'Catur 95', icon: 'chess', appId: 'chess' },
-      { label: 'Rubik Solver 95', icon: 'rubik', appId: 'rubik' },
+      { label: 'Ojek Rush XP', icon: 'game', appId: 'ojek-rush' },
+      { label: 'Minesweeper XP', icon: 'minesweeper', appId: 'minesweeper' },
+      { label: 'Catur XP', icon: 'chess', appId: 'chess' },
+      { label: 'Rubik Solver XP', icon: 'rubik', appId: 'rubik' },
     ],
   },
   {
@@ -102,7 +102,7 @@ const START_MENU = [
     label: 'Community',
     icon: 'guestbook',
     children: [
-      { label: 'RizkyBook Guestbook', icon: 'guestbook', appId: 'guestbook' },
+      { label: 'RizkyBook XP Guestbook', icon: 'guestbook', appId: 'guestbook' },
     ],
   },
   {
@@ -111,12 +111,12 @@ const START_MENU = [
     children: [
       { label: 'Display Properties', icon: 'display', appId: 'display' },
       { label: 'Cascade Windows', icon: 'programs', action: 'cascade' },
-      { label: 'Toggle CRT Scanlines', icon: 'crt', action: 'toggle-crt' },
+      { label: 'Toggle 2009 CRT Monitor', icon: 'crt', action: 'toggle-crt' },
       { label: 'Toggle Sound', icon: 'sound-on', action: 'toggle-sound' },
     ],
   },
   { divider: true },
-  { label: 'Shut Down...', icon: 'shutdown', action: 'shutdown' },
+  { label: 'Turn Off Computer...', icon: 'shutdown', action: 'shutdown' },
 ];
 
 /**
@@ -245,8 +245,8 @@ function resolveHashRoute(rawHash) {
 
 /**
  * Anchor RizkyBot Messenger cleanly on the right side of the desktop so the
- * left desktop icon columns and serene teal Win95 workspace remain 100%
- * uncovered and immediately clickable (matching InspiredOS's airy layout).
+ * left desktop icon columns and Bliss Windows XP workspace remain 100%
+ * uncovered and immediately clickable.
  */
 function openInitialDesktopWorkspace(os) {
   const vw = window.innerWidth;

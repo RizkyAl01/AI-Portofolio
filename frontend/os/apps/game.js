@@ -36,7 +36,7 @@ function lerpColor(c1, c2, t) {
 }
 
 // ============================================================================
-// APP 1: OJEK RUSH 95 - SURABAYA EDITION (Pseudo-3D Retro Arcade Highway Racer)
+// APP 1: OJEK RUSH XP - SURABAYA EDITION (Pseudo-3D Retro Arcade Highway Racer)
 // ============================================================================
 
 const ROAD_ZONES = [
@@ -50,7 +50,7 @@ const ROAD_ZONES = [
 
 const BILLBOARD_TEXTS = [
   { text: 'ITS SURABAYA', bg: '#003875', fg: '#ffffff' },
-  { text: 'RIZKY AI 95', bg: '#008080', fg: '#fef08a' },
+  { text: 'RIZKY AI XP', bg: '#0054e3', fg: '#fef08a' },
   { text: 'SURAMADU ->', bg: '#166534', fg: '#ffffff' },
   { text: 'BAKSO CAK MAN', bg: '#b91c1c', fg: '#fde047' },
   { text: 'KOPI SURABAYA', bg: '#78350f', fg: '#fef3c7' },
@@ -59,7 +59,7 @@ const BILLBOARD_TEXTS = [
 
 export const ojekRushApp = {
   id: 'ojek-rush',
-  title: 'Ojek Rush 95: Surabaya Edition',
+  title: 'Ojek Rush XP: Surabaya Edition',
   icon: 'game',
   width: 680,
   height: 555,
@@ -105,8 +105,8 @@ export const ojekRushApp = {
 
           <div class="ojek-overlay ojek-overlay-start" data-overlay="start">
             <div class="ojek-title-box">
-              <div class="ojek-badge">SURABAYA ARCADE 1995</div>
-              <h2 class="ojek-logo">OJEK RUSH 95</h2>
+              <div class="ojek-badge">SURABAYA ARCADE 2009</div>
+              <h2 class="ojek-logo">OJEK RUSH XP</h2>
               <p class="ojek-subtitle">Surabaya Edition: Dodge Angkot, Bus Suroboyo, Bajaj &amp; Gerobak Bakso!</p>
               <div class="ojek-legend">
                 <span><b>←/→</b> or <b>A/D</b> Steer</span>
@@ -377,7 +377,7 @@ export const ojekRushApp = {
         state.mode = 'paused';
         setOverlay('paused');
         sound.playClick();
-        winApi.setStatus('Ojek Rush 95 - Paused');
+        winApi.setStatus('Ojek Rush XP - Paused');
       } else if (state.mode === 'paused') {
         state.mode = 'playing';
         setOverlay('playing');
@@ -1147,13 +1147,13 @@ export const ojekRushApp = {
       ctx.fillRect(-15, -25, 5, 4);
       ctx.fillRect(10, -25, 5, 4);
 
-      // Surabaya License Plate ("L 95 AI")
+      // Surabaya License Plate ("L 09 AI")
       ctx.fillStyle = '#09090b';
       ctx.fillRect(-10, -18, 20, 8);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 6px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('L95AI', 0, -12);
+      ctx.fillText('L09AI', 0, -12);
 
       // Handlebars & mirrors
       ctx.fillStyle = '#475569';
@@ -1381,7 +1381,7 @@ export const ojekRushApp = {
 
     initScenery();
     updateHud();
-    winApi.setStatus('Ojek Rush 95 Ready - Press Start or Enter to ride Surabaya!');
+    winApi.setStatus('Ojek Rush XP Ready - Press Start or Enter to ride Surabaya!');
     rafId = requestAnimationFrame(loop);
 
     winApi.onClose(() => {
@@ -1396,7 +1396,7 @@ export const ojekRushApp = {
 };
 
 // ============================================================================
-// APP 2: MINESWEEPER 95 - Authentic Classic Win95 Minesweeper
+// APP 2: MINESWEEPER XP - Authentic Classic Windows XP Minesweeper
 // ============================================================================
 
 const MINE_MODES = {
@@ -1414,7 +1414,7 @@ function formatLed(num) {
 
 export const minesweeperApp = {
   id: 'minesweeper',
-  title: 'Minesweeper',
+  title: 'Minesweeper XP',
   icon: 'minesweeper',
   width: 340,
   height: 430,

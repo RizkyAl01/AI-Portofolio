@@ -1,6 +1,6 @@
 /**
- * RizkyOS 95 - Rubik Solver 95 (Mathematical 3x3x3 Cube Engine, Validator & 7-Stage Solver)
- * Authentic Windows 95 utility craft: strict border-radius: 0, zero AI-slop.
+ * RizkyOS XP - Rubik Solver XP (Mathematical 3x3x3 Cube Engine, Validator & 7-Stage Solver)
+ * Authentic Windows XP utility craft: crisp layout, zero AI-slop.
  *
  * Sticker Layout (54 indices: U=0..8, R=9..17, F=18..26, D=27..35, L=36..44, B=45..53)
  * Standard Western Color Scheme:
@@ -1122,7 +1122,7 @@ function createCubeRenderer(canvas) {
     const fov = Math.min(W, H) * 1.48;
     const camDist = 6.9;
 
-    // Classic Win95 CAD drafting backdrop (crisp subtle dot grid, zero neon slop)
+    // Classic CAD drafting backdrop (crisp subtle dot grid, zero neon slop)
     ctx.fillStyle = '#262b30';
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#343b42';
@@ -1271,7 +1271,7 @@ function createCubeRenderer(canvas) {
 }
 
 // ============================================================================
-// 5. WIN95 APPLICATION: RUBIK SOLVER 95
+// 5. WINDOWS XP APPLICATION: RUBIK SOLVER XP
 // ============================================================================
 
 const CAM_PRESETS = {
@@ -1298,7 +1298,7 @@ function escapeHtml(str) {
 
 export const rubikApp = {
   id: 'rubik',
-  title: 'Rubik Solver 95',
+  title: 'Rubik Solver XP',
   icon: 'rubik',
   width: 680,
   height: 530,
@@ -2062,7 +2062,7 @@ export const rubikApp = {
     buildNetDom();
     syncNetColors();
     renderSolutionPanel();
-    winApi.setStatus('Rubik Solver 95 siap. Klik Acak (20) atau Input Warna untuk memecahkan kubus!');
+    winApi.setStatus('Rubik Solver XP siap. Klik Acak (20) atau Input Warna untuk memecahkan kubus!');
     rafId = requestAnimationFrame(renderLoop);
 
     winApi.onClose(() => {

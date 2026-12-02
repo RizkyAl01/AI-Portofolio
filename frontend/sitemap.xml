@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://rizkyalviando.ai.id/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://rizkyalviando.ai.id/assets/images/IMG-20250903-WA0024.jpg</image:loc>
+      <image:title>Rizky Alviando - AI Engineer &amp; Data Specialist di Shibaura Institute of Technology Tokyo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rizkyalviando.ai.id/og-cover.png</image:loc>
+      <image:title>Rizky Alviando - RizkyOS 95 Official Portfolio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rizkyalviando.ai.id/open-world.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rizkyalviando.ai.id/assets/certs/Rizky_Alviando_CV_ID.pdf</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://rizkyalviando.ai.id/assets/certs/Portofolio_ML_AI_Rizky_Alviando.pdf</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+</urlset>

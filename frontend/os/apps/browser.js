@@ -71,7 +71,7 @@ const OFFICIAL_TARGETS = {
     breadcrumb: 'https://github.com › RizkyAl01',
     displayUrl: 'github.com/RizkyAl01',
     badge: 'GitHub',
-    desc: 'Repositori kode open-source Rizky Alviando: Smart Agentic RAG, LexGraph Legal Graph-RAG, AegisLake Medallion Pipeline, SentinelEval, NusantaraASR, dan RizkyOS 95.'
+    desc: 'Repositori kode open-source Rizky Alviando: Smart Agentic RAG, LexGraph Legal Graph-RAG, AegisLake Medallion Pipeline, SentinelEval, NusantaraASR, dan RizkyOS XP.'
   },
   canva: {
     id: 'canva',
@@ -135,24 +135,24 @@ const FALLBACK_GITHUB_REPOS = [
     full_name: 'RizkyAl01/web-chatbot',
     language: 'JavaScript / Python',
     stargazers_count: 5,
-    topics: ['windows-95', 'fastapi', 'groq-llm', 'bm25-rag', 'threejs'],
+    topics: ['windows-xp', 'fastapi', 'groq-llm', 'bm25-rag', 'threejs'],
     projectSlug: 'rizkyos-portfolio-ai',
     description:
-      'RizkyOS 95 Desktop Portfolio, 3D Isometric Room (Three.js), & FastAPI + Groq LLM + Semantic BM25 RAG Assistant.',
+      'RizkyOS XP Desktop Portfolio, 3D Isometric Room (Three.js), & FastAPI + Groq LLM + Semantic BM25 RAG Assistant.',
     files: [
       { name: 'api/index.py', type: 'file', info: 'FastAPI Backend, Semantic BM25 Retriever, /api/web-chat & /api/ie-agent' },
-      { name: 'frontend/os/wm.js', type: 'file', info: 'Windows 95 Window Manager, BIOS Boot, Taskbar & CRT Engine' },
-      { name: 'frontend/os/apps/browser.js', type: 'file', info: 'Internet Explorer 4.0 Editorial Reader & RizkySearch 95' },
-      { name: 'frontend/os/apps/messenger.js', type: 'file', info: 'RizkyBot Messenger 95 (1999 MSN Transcript & Nudge)' },
+      { name: 'frontend/os/wm.js', type: 'file', info: 'Windows XP Window Manager, BIOS Boot, Taskbar & CRT Engine' },
+      { name: 'frontend/os/apps/browser.js', type: 'file', info: 'Internet Explorer 6 Editorial Reader & RizkySearch XP' },
+      { name: 'frontend/os/apps/messenger.js', type: 'file', info: 'Windows Live Messenger XP (RizkyBot AI Transcript & Nudge)' },
       { name: 'frontend/open-world.html', type: 'file', info: 'Interactive 3D Isometric Room (Three.js + GLTF + Playable Chess)' },
       { name: 'README.md', type: 'file', info: 'Architecture & Deployment Documentation' }
     ],
-    readme: `# RizkyOS 95 - Desktop Portfolio & AI Assistant
+    readme: `# RizkyOS XP - Desktop Portfolio & AI Assistant
 
-Portofolio interaktif bergaya sistem operasi desktop **Windows 95** milik **Rizky Alviando, S.Mat.** (AI Engineer di DJED Komdigi & Lulusan S1 Matematika ITS Cum Laude).
+Portofolio interaktif bergaya sistem operasi desktop **Windows XP Professional SP3** milik **Rizky Alviando, S.Mat.** (AI Engineer di DJED Komdigi & Lulusan S1 Matematika ITS Cum Laude).
 
 ## Arsitektur Utama
-- **Frontend OS Shell**: Window Manager modular Vanilla ES6 (\`wm.js\`), 14 aplikasi (Internet Explorer 4.0 + RizkySearch 95, RizkyBot Messenger 95, MS-DOS Prompt, Ojek Rush 95, Minesweeper 95, Catur 95, Rubik Solver 95, 3D Room).
+- **Frontend OS Shell**: Window Manager modular Vanilla ES6 (\`wm.js\`), 14 aplikasi (Internet Explorer 6 + RizkySearch XP, Windows Live Messenger XP, Command Prompt, Ojek Rush XP, Minesweeper XP, Catur XP, Rubik Solver XP, 3D Room).
 - **Backend AI & Search**: FastAPI (\`api/index.py\`) dengan Semantic Markdown Chunking & BM25 Retriever, Groq LLM multi-model fallback, Supabase PostgreSQL memory, dan Upstash Redis rate-limiting.`
   },
   {
@@ -509,7 +509,7 @@ function pageToTitle(pageId) {
   if (pageId === 'projects') return `Projects & Case Studies - ${brand}`;
   if (pageId === 'skills') return `Skills & Technical Stack - ${brand}`;
   if (pageId === 'contact') return `Contact - ${brand}`;
-  if (pageId === 'search') return `RizkySearch 95`;
+  if (pageId === 'search') return `RizkySearch XP`;
   if (pageId.startsWith('agent:github-repo:')) {
     const repo = pageId.slice('agent:github-repo:'.length);
     return `RizkyAl01/${repo} - GitHub`;
@@ -519,7 +519,7 @@ function pageToTitle(pageId) {
     return `${cert?.title || 'Dokumen PDF'} - PDF Viewer`;
   }
   if (pageId.startsWith('agent:web:')) {
-    return `Web Reader - RizkySearch 95`;
+    return `Web Reader - RizkySearch XP`;
   }
   if (pageId.startsWith('agent:')) {
     const t = pageId.slice('agent:'.length);
@@ -528,7 +528,7 @@ function pageToTitle(pageId) {
   }
   if (pageId.startsWith('search:')) {
     const q = pageId.slice('search:'.length);
-    return `${q} - RizkySearch 95`;
+    return `${q} - RizkySearch XP`;
   }
   if (pageId.startsWith('project:')) {
     const slug = pageId.slice('project:'.length);
@@ -605,7 +605,7 @@ function renderHomePage() {
           </button>
           <button type="button" class="ie-action-btn" data-nav="search">
             <span class="ie-btn-ico">${getIconSVG('ai', 15)}</span>
-            <span>RizkySearch 95</span>
+            <span>RizkySearch XP</span>
           </button>
           <button type="button" class="ie-action-btn" data-open-app="explorer" data-path="C:\\Rizky\\Certificates">
             <span class="ie-btn-ico">${getIconSVG('folder-open', 15)}</span>
@@ -1200,7 +1200,7 @@ function renderContactPage() {
 }
 
 /* ============================================================================
- * RIZKYSEARCH 95 & EXTERNAL PROFILE / DOCUMENT VIEWS
+ * RIZKYSEARCH XP & EXTERNAL PROFILE / DOCUMENT VIEWS
  * ========================================================================== */
 
 function tokenizeSearchQuery(query) {
@@ -1466,7 +1466,7 @@ function renderSearchBoxHeader(currentQuery = '', activeTab = 'all', counts = nu
             class="win95-field ie-search-input"
             value="${escapeHtml(currentQuery)}"
             placeholder="Cari proyek, pengalaman Komdigi, LinkedIn, GitHub, atau sertifikat Rizky..."
-            aria-label="RizkySearch 95 Input"
+            aria-label="RizkySearch XP Input"
           >
           <button type="submit" class="win95-btn primary ie-search-submit">Search</button>
         </div>
@@ -1515,7 +1515,7 @@ function renderSearchHomePage() {
 
   return `
     <div class="ie-article ie-editorial ie-search-portal">
-      <h1 class="ie-article-title">RizkySearch 95</h1>
+      <h1 class="ie-article-title">RizkySearch XP</h1>
       <p class="ie-article-subtitle">
         Mesin pencari khusus portofolio <strong>Rizky Alviando</strong> untuk menelusuri profil LinkedIn, repositori GitHub, 13 studi kasus AI, dan 15 dokumen PDF resmi.
       </p>
@@ -1566,7 +1566,7 @@ function formatAgentStepsHtml(steps) {
 
 function renderBlockedAgentHtml(query, reason) {
   const defaultReason =
-    'Akses Dibatasi oleh RizkyOS 95 Security Zone: Mesin pencari ini dikhususkan hanya untuk penelusuran informasi, proyek, dokumen, dan profil resmi terkait Rizky Alviando.';
+    'Akses Dibatasi oleh RizkyOS XP Security Zone: Mesin pencari ini dikhususkan hanya untuk penelusuran informasi, proyek, dokumen, dan profil resmi terkait Rizky Alviando.';
   return `
     <section class="ie-security-panel win95-raised">
       <div class="ie-security-head">
@@ -1611,7 +1611,7 @@ function renderSerpBodyHtml(query, serpBuckets, activeTab, agentData) {
       ${
         aiSummary && activeTab === 'all'
           ? `<section class="ie-agent-overview">
-              <div class="ie-meta-strip" style="margin-bottom:6px"><strong>Ringkasan AI · RizkySearch 95</strong></div>
+              <div class="ie-meta-strip" style="margin-bottom:6px"><strong>Ringkasan AI · RizkySearch XP</strong></div>
               <p class="ie-agent-overview-text">${escapeHtml(aiSummary)}</p>
               <div class="ie-agent-overview-foot">
                 <button type="button" class="ie-text-link" data-nav="agent:linkedin">LinkedIn - Rizky Alviando →</button>
@@ -2058,7 +2058,7 @@ function renderPdfViewerPage(certKey, extraCanvaLink = false) {
   return `
     <div class="ie-article ie-pdf-page">
       <div class="ie-breadcrumb">
-        <button type="button" class="ie-text-link" data-nav="search">← RizkySearch 95</button>
+        <button type="button" class="ie-text-link" data-nav="search">← RizkySearch XP</button>
         <span class="ie-crumb-cat">PDF Viewer</span>
       </div>
 
@@ -2103,7 +2103,7 @@ function renderPdfViewerPage(certKey, extraCanvaLink = false) {
             data-cert-id="${escapeHtml(cert?.id || '')}"
             data-pdf-title="${escapeHtml(cert?.title || '')}"
           >
-            Buka di Acrobat Reader 95
+            Buka di Acrobat Reader XP
           </button>
         </div>
 
@@ -2197,7 +2197,7 @@ function renderNotFoundPage(rawRoute) {
       </p>
       <div class="ie-hero-actions">
         <button type="button" class="ie-action-btn ie-action-primary" data-nav="home">Kembali ke Home</button>
-        <button type="button" class="ie-action-btn" data-nav="search">Buka RizkySearch 95</button>
+        <button type="button" class="ie-action-btn" data-nav="search">Buka RizkySearch XP</button>
       </div>
     </div>
   `;
@@ -2238,7 +2238,7 @@ export const browserApp = {
           <div class="ie-menu-group">
             <button type="button" class="win95-menubar-item ie-menu-btn" data-menu="file"><u>F</u>ile</button>
             <div class="win95-menu-dropdown ie-menu-dropdown" data-dropdown="file" hidden>
-              <button type="button" class="win95-menu-item ie-menu-item" data-nav="search">RizkySearch 95...</button>
+              <button type="button" class="win95-menu-item ie-menu-item" data-nav="search">RizkySearch XP...</button>
               <button type="button" class="win95-menu-item ie-menu-item" data-action="open-cv">Buka CV (PDF)...</button>
               <button type="button" class="win95-menu-item ie-menu-item" data-action="open-portfolio">Buka Portofolio (PDF)...</button>
               <button type="button" class="win95-menu-item ie-menu-item" data-action="print">Print Page...</button>
@@ -2259,7 +2259,7 @@ export const browserApp = {
             <button type="button" class="win95-menubar-item ie-menu-btn" data-menu="favorites">F<u>a</u>vorites</button>
             <div class="win95-menu-dropdown ie-menu-dropdown" data-dropdown="favorites" hidden>
               <button type="button" class="win95-menu-item ie-menu-item" data-nav="home">Home</button>
-              <button type="button" class="win95-menu-item ie-menu-item" data-nav="search">RizkySearch 95</button>
+              <button type="button" class="win95-menu-item ie-menu-item" data-nav="search">RizkySearch XP</button>
               <button type="button" class="win95-menu-item ie-menu-item" data-nav="agent:linkedin">LinkedIn - Rizky Alviando</button>
               <button type="button" class="win95-menu-item ie-menu-item" data-nav="agent:github">GitHub - @RizkyAl01</button>
               <button type="button" class="win95-menu-item ie-menu-item" data-nav="agent:pdf:cv-rizky-alviando">CV Rizky (PDF)</button>
@@ -2275,7 +2275,7 @@ export const browserApp = {
           <div class="ie-menu-group">
             <button type="button" class="win95-menubar-item ie-menu-btn" data-menu="help"><u>H</u>elp</button>
             <div class="win95-menu-dropdown ie-menu-dropdown" data-dropdown="help" hidden>
-              <button type="button" class="win95-menu-item ie-menu-item" data-action="about-ie">About Internet Explorer 4.0...</button>
+              <button type="button" class="win95-menu-item ie-menu-item" data-action="about-ie">About Internet Explorer 6...</button>
             </div>
           </div>
         </div>
@@ -2286,7 +2286,7 @@ export const browserApp = {
             <button type="button" class="win95-toolbar-btn ie-nav-btn" data-action="forward" title="Forward" disabled>Forward ▶</button>
             <button type="button" class="win95-toolbar-btn ie-nav-btn" data-action="refresh" title="Refresh">↻ Refresh</button>
             <button type="button" class="win95-toolbar-btn ie-nav-btn" data-action="home" title="Home">Home</button>
-            <button type="button" class="win95-toolbar-btn ie-nav-btn" data-nav="search" title="RizkySearch 95">
+            <button type="button" class="win95-toolbar-btn ie-nav-btn" data-nav="search" title="RizkySearch XP">
               <span class="ie-tb-ico">${getIconSVG('ai', 14)}</span>
               <span>Search</span>
             </button>
@@ -2300,7 +2300,7 @@ export const browserApp = {
               <span>Certificates</span>
             </button>
           </div>
-          <div class="ie-throbber win95-sunken" title="Microsoft Internet Explorer 4.0">
+          <div class="ie-throbber win95-sunken" title="Microsoft Internet Explorer 6">
             <svg class="ie-globe-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <circle cx="12" cy="12" r="9" fill="#003399" stroke="#ffffff" stroke-width="1.2"/>
               <ellipse cx="12" cy="12" rx="4.5" ry="9" fill="none" stroke="#80c8ff" stroke-width="1.1"/>
@@ -2459,7 +2459,7 @@ export const browserApp = {
       viewportEl.innerHTML = `
         <div class="ie-article ie-editorial ie-agent-page">
           <div class="ie-breadcrumb">
-            <button type="button" class="ie-text-link" data-nav="search">← RizkySearch 95</button>
+            <button type="button" class="ie-text-link" data-nav="search">← RizkySearch XP</button>
             <span class="ie-crumb-cat">${CANONICAL_HOST}</span>
           </div>
 
@@ -2519,12 +2519,12 @@ export const browserApp = {
 
         if (data && (data.allowed === false || data.intent === 'blocked')) {
           stripEl?.classList.add('is-blocked');
-          stripTextEl.textContent = 'RizkyOS 95 Security Zone: Permintaan di luar ruang lingkup portofolio Rizky Alviando.';
+          stripTextEl.textContent = 'RizkyOS XP Security Zone: Permintaan di luar ruang lingkup portofolio Rizky Alviando.';
           if (headerHost) {
             headerHost.innerHTML = renderSearchBoxHeader(displayQuery, serpTab, null);
           }
           bodyEl.innerHTML = renderBlockedAgentHtml(displayQuery, data.reason);
-          winApi?.setStatus?.('RizkyOS 95 Security Zone: Akses dibatasi.');
+          winApi?.setStatus?.('RizkyOS XP Security Zone: Akses dibatasi.');
           return;
         }
 
@@ -2764,7 +2764,7 @@ export const browserApp = {
             title: 'About Microsoft Internet Explorer',
             icon: 'ie',
             message:
-              'Microsoft Internet Explorer 4.0 - RizkyOS 95\n\nMenampilkan profil, studi kasus AI, sertifikat PDF, serta RizkySearch 95 untuk rizkyalviando.ai.id.',
+              'Microsoft Internet Explorer 6 - RizkyOS XP\n\nMenampilkan profil, studi kasus AI, sertifikat PDF, serta RizkySearch XP untuk rizkyalviando.ai.id.',
             buttons: ['OK']
           });
         }

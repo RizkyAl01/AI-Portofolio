@@ -120,7 +120,7 @@ function formatBotMarkdown(rawText) {
 
   if (!blocks.length) return '';
 
-  // Render the first paragraph inline right after "RizkyBot AI says:" (authentic 1999 MSN flow)
+  // Render the first paragraph inline right after "RizkyBot AI says:" (classic MSN / Windows Live Messenger flow)
   return blocks
     .map((blk, idx) => {
       if (blk.type === 'p') {
@@ -223,7 +223,7 @@ export const messengerApp = {
           <div class="msn-menu-group">
             <button type="button" class="win95-menubar-item msn-menu-btn" data-menu="help" aria-haspopup="true"><u>H</u>elp</button>
             <div class="win95-menu-dropdown msn-menu-dropdown" data-dropdown="help" hidden>
-              <button type="button" class="win95-menu-item msn-menu-item" data-action="about">About RizkyBot Messenger 95...</button>
+              <button type="button" class="win95-menu-item msn-menu-item" data-action="about">About Windows Live Messenger XP...</button>
             </div>
           </div>
         </div>
@@ -401,7 +401,7 @@ export const messengerApp = {
     function exportChatTxt() {
       const lines = [
         '==================================================',
-        'RizkyBot Messenger 95 - Chat Transcript',
+        'Windows Live Messenger XP (RizkyBot AI) - Chat Transcript',
         `Session ID : ${sessionId}`,
         `User       : ${username}`,
         `Exported   : ${new Date().toLocaleString()}`,
@@ -552,10 +552,10 @@ export const messengerApp = {
           appendJoinNotice('Jendela percakapan dibersihkan (memori sesi tetap aktif).');
         } else if (action === 'about') {
           winApi?.os?.showDialog?.({
-            title: 'About RizkyBot Messenger 95',
+            title: 'About Windows Live Messenger XP',
             icon: 'messenger',
             message:
-              'RizkyBot Messenger 95 (Build 4.00.950)\n\nAsisten portofolio AI untuk Rizky Alviando.\nBackend: FastAPI + Groq LLM + Supabase Chat Memory.\nEndpoint: POST /api/web-chat',
+              'Windows Live Messenger XP (Build 5.1.2600 SP3)\n\nAsisten portofolio AI untuk Rizky Alviando.\nBackend: FastAPI + Groq LLM + Supabase Chat Memory.\nEndpoint: POST /api/web-chat',
             buttons: ['OK']
           });
         }

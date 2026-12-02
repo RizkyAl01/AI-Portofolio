@@ -1,4 +1,4 @@
-// RizkyOS 95 - Structured Portfolio Data Module
+// RizkyOS XP - Structured Portfolio Data Module
 // Grounded strictly in Rizky Alviando's verified CV, portfolio records, and disk assets.
 
 export const PROFILE = {
@@ -712,9 +712,9 @@ export const PROJECTS = [
     id: 'proj-rizkyos-portfolio',
     slug: 'rizkyos-portfolio-ai',
     url: 'https://rizkyalviando.ai.id/projects/rizkyos-portfolio-ai',
-    title: 'Portofolio Web Interaktif & Asisten AI Pribadi (RizkyOS 95)',
+    title: 'Portofolio Web Interaktif & Asisten AI Pribadi (RizkyOS XP)',
     subtitle:
-      'Portofolio bergaya desktop Windows 95 dan ruang 3D interaktif yang terhubung langsung ke backend chatbot FastAPI + Groq LLM + memori Supabase.',
+      'Portofolio bergaya desktop Windows XP dan ruang 3D interaktif yang terhubung langsung ke backend chatbot FastAPI + Groq LLM + memori Supabase.',
     category: 'LLM, RAG & Governance',
     readTime: '4 min read',
     date: '2026',
@@ -723,7 +723,7 @@ export const PROJECTS = [
     coverGradient: 'linear-gradient(135deg, #004d4d 0%, #007373 100%)',
     techStack: ['FastAPI', 'Groq LLM', 'Supabase Memory', 'Upstash Redis', 'Google Sheets', 'Vanilla ES Modules'],
     summary:
-      'Website portofolio ini sendiri: menggabungkan antarmuka desktop Windows 95 modular, ruang kerja 3D Three.js, serta asisten chatbot berbasis CV dengan backend FastAPI, failover multi-model Groq, memori percakapan Supabase (10 pesan terakhir), rate-limiter Upstash Redis, dan logging Google Sheets.',
+      'Website portofolio ini sendiri: menggabungkan antarmuka desktop Windows XP Luna modular (era monitor CRT 2009), ruang kerja 3D Three.js, serta asisten chatbot berbasis CV dengan backend FastAPI, failover multi-model Groq, memori percakapan Supabase (10 pesan terakhir), rate-limiter Upstash Redis, dan logging Google Sheets.',
     metrics: [
       { label: 'Backend API', value: 'FastAPI + Groq LLM' },
       { label: 'Memori & Batas Laju', value: 'Supabase + Upstash Redis' },
@@ -733,7 +733,7 @@ export const PROJECTS = [
       {
         heading: 'Dari Halaman CV Statis Menjadi Ruang Eksplorasi Interaktif',
         paragraphs: [
-          'Alih-alih menyajikan resume panjang satu kolom, RizkyOS 95 memungkinkan pengunjung membaca studi kasus proyek seperti artikel editorial, memeriksa 14 berkas PDF sertifikasi langsung di jendela aplikasi, menjelajahi ruang kerja 3D isometrik, atau menanyakan isi CV secara langsung melalui RizkyBot Messenger maupun MS-DOS Prompt.',
+          'Alih-alih menyajikan resume panjang satu kolom, RizkyOS XP memungkinkan pengunjung membaca studi kasus proyek seperti artikel editorial, memeriksa 15 berkas PDF CV dan sertifikasi langsung di jendela aplikasi, menjelajahi ruang kerja 3D isometrik, atau menanyakan isi CV secara langsung melalui RizkyBot Messenger maupun Command Prompt.',
         ],
       },
       {
@@ -1204,9 +1204,9 @@ export const CERTIFICATES = [
   },
 ];
 
-// Plain-text contents shared by Notepad/WordPad and MS-DOS `type`/`cat`
+// Plain-text contents shared by Notepad XP and CMD `type`/`cat`
 const README_TXT = `================================================================
-  RIZKYOS 95 (Build 4.00.950 - Portfolio Workstation)
+  RIZKYOS XP (Windows XP Pro SP3 - Portfolio Workstation)
 ================================================================
 
 Pemilik    : ${PROFILE.fullName}
@@ -1218,11 +1218,11 @@ Saat Ini   : AI Engineer - Direktorat KA & Ekosistem Teknologi Baru, DJED Komdig
 PANDUAN APLIKASI:
   1. Internet Explorer -> Profil, pengalaman kerja, keahlian, dan 13 studi kasus proyek.
   2. RizkyBot AI       -> Asisten tanya-jawab CV (FastAPI + Groq LLM + Supabase Memory).
-  3. My Computer       -> Jelajahi folder C:\\Rizky termasuk 14 dokumen PDF sertifikasi asli.
-  4. MS-DOS Prompt     -> Perintah tersedia: help, neofetch, dir, projects, exp, certs, ask <tanya>.
-  5. Games             -> Ojek Rush 95, Minesweeper 95, Catur 95, & Rubik Solver 95.
+  3. My Computer       -> Jelajahi folder C:\\Rizky termasuk 15 dokumen PDF CV & sertifikasi asli.
+  4. Command Prompt    -> Perintah tersedia: help, neofetch, dir, projects, exp, certs, ask <tanya>.
+  5. Games             -> Ojek Rush XP, Minesweeper XP, Catur XP, & Rubik Solver XP.
   6. 3D Room           -> Ruang kerja 3D isometrik interaktif (flipbook & catur).
-  7. Display Props     -> Pengaturan wallpaper (Teal, Clouds, Matrix, Batik, Navy) & CRT.
+  7. Display Props     -> Pengaturan wallpaper (Bliss, Olive, Silver, Teal, Matrix) & 2009 CRT.
 
 KONTAK:
   Email    : ${PROFILE.email}
@@ -1309,7 +1309,7 @@ const PROJECT_DISPLAY_NAMES = {
   cyberpulse: '07_CyberPulse_Web_Crawler.ie',
   'chattering-detection-tokyo': '08_Chattering_Detection_Tokyo.ie',
   't-bum-aviation': '09_TBUM_Aviation_DataMining.ie',
-  'rizkyos-portfolio-ai': '10_RizkyOS_95_Portfolio_AI.ie',
+  'rizkyos-portfolio-ai': '10_RizkyOS_XP_Portfolio_AI.ie',
   'sugaryzer-bangkit': '11_Sugaryzer_Bangkit_Capstone.ie',
   'garuda-sentimen': '12_GarudaSentimen_NLP.ie',
   'transformer-sentiment-bdc': '13_Transformer_Sentiment_BDC.ie',
@@ -1328,9 +1328,9 @@ export const VIRTUAL_FS = {
       size: '2 KB',
       date: '19/11/2026',
       docKey: 'readme',
-      title: 'README - Panduan RizkyOS 95',
+      title: 'README - Panduan RizkyOS XP',
       category: 'Dokumen Panduan',
-      summary: 'Ringkasan navigasi aplikasi, perintah MS-DOS Prompt, dan kontak resmi Rizky Alviando.',
+      summary: 'Ringkasan navigasi aplikasi, perintah Command Prompt, dan kontak resmi Rizky Alviando.',
       content: README_TXT,
     },
     {
@@ -1625,48 +1625,48 @@ export const VIRTUAL_FS = {
       type: 'folder',
       icon: 'folder',
       date: '19/11/2026',
-      description: 'Koleksi aplikasi interaktif dan permainan klasik bawaan RizkyOS 95.',
+      description: 'Koleksi aplikasi interaktif dan permainan klasik bawaan RizkyOS XP.',
       children: [
         {
-          name: 'Ojek_Rush_95.exe',
+          name: 'Ojek_Rush_XP.exe',
           type: 'app',
           icon: 'game',
           size: '640 KB',
           date: '19/11/2026',
-          title: 'Ojek Rush 95: Surabaya Edition',
+          title: 'Ojek Rush XP: Surabaya Edition',
           category: 'Arcade Game',
           summary: 'Gim balap skuter ojek online pseudo-3D 60fps melewati lalu lintas Surabaya (Angkot, Bus Suroboyo, Bajaj, Gerobak Bakso).',
           appId: 'ojek-rush',
         },
         {
-          name: 'Minesweeper_95.exe',
+          name: 'Minesweeper_XP.exe',
           type: 'app',
           icon: 'minesweeper',
           size: '128 KB',
           date: '19/11/2026',
-          title: 'Minesweeper 95',
+          title: 'Minesweeper XP',
           category: 'Puzzle Game',
-          summary: 'Permainan klasik Windows 95 mode Beginner (9x9) dan Intermediate (16x16) dengan jaminan klik pertama aman.',
+          summary: 'Permainan klasik Windows XP mode Beginner (9x9) dan Intermediate (16x16) dengan jaminan klik pertama aman.',
           appId: 'minesweeper',
         },
         {
-          name: 'Catur_95.exe',
+          name: 'Catur_XP.exe',
           type: 'app',
           icon: 'chess',
           size: '64 KB',
-          date: '1995-08-24',
-          title: 'Catur 95 - Lawan Rizky AI',
+          date: '2009-08-24',
+          title: 'Catur XP - Lawan Rizky AI',
           category: 'Board Game',
           summary: 'Engine catur legal terverifikasi Perft lengkap dengan lawan AI berbasis Alpha-Beta Minimax & Quiescence Search.',
           appId: 'chess',
         },
         {
-          name: 'Rubik_Solver_95.exe',
+          name: 'Rubik_Solver_XP.exe',
           type: 'app',
           icon: 'rubik',
           size: '96 KB',
-          date: '1995-08-24',
-          title: 'Rubik Solver 95 (3x3x3)',
+          date: '2009-08-24',
+          title: 'Rubik Solver XP (3x3x3)',
           category: 'Puzzle & Math',
           summary: 'Simulator Rubik 3D dengan mode lukis stiker 2D, validator paritas matematika, dan solver otomatis 7-tahap.',
           appId: 'rubik',
@@ -1699,7 +1699,7 @@ export const VIRTUAL_FS = {
           icon: 'dos',
           size: '96 KB',
           date: '19/11/2026',
-          title: 'MS-DOS Prompt (RIZKY.EXE)',
+          title: 'Command Prompt (cmd.exe)',
           category: 'System Utility',
           summary: 'Terminal baris perintah klasik mendukung dir, cd, tree, neofetch, projects, certs, dan ask <pertanyaan>.',
           appId: 'terminal',
@@ -1814,7 +1814,7 @@ export const GUESTBOOK_SEED = [
     mood: ':-D',
     date: '14 Nov 2026',
     message:
-      'Dari dulu koordinasi asisten lab komputasi ITS, sekarang bikin portofolio bergaya desktop Windows 95 lengkap sama Ojek Rush Surabaya. Rapi dan bikin nostalgia.',
+      'Dari dulu koordinasi asisten lab komputasi ITS, sekarang bikin portofolio bergaya desktop Windows XP lengkap sama Ojek Rush Surabaya. Rapi dan bikin nostalgia.',
   },
   {
     id: 'gb-2',
@@ -1836,45 +1836,45 @@ export const GUESTBOOK_SEED = [
   },
   {
     id: 'gb-4',
-    name: 'Budi_95_Netter',
-    from: 'Warnet Surabaya · Dial-Up 56kbps',
+    name: 'Budi_XP_Netter',
+    from: 'Warnet Surabaya · Speedy 2009',
     mood: ';-)',
     date: '18 Nov 2026',
     message:
-      'Salam kenal! Habis main Minesweeper dan Ojek Rush 95. Coba aktifkan scanlines CRT di Display Properties, suasananya langsung terasa seperti PC tahun 1995.',
+      'Salam kenal! Habis main Minesweeper XP dan Ojek Rush XP. Coba aktifkan efek monitor CRT di Display Properties, suasananya langsung terasa seperti PC tahun 2009 berlayar cembung.',
   },
 ];
 
 export const WALLPAPERS = [
   {
+    id: 'bliss',
+    name: 'Windows XP Bliss (Default)',
+    previewColor: '#3a8ee6',
+    cssClass: 'wp-bliss',
+  },
+  {
+    id: 'olive',
+    name: 'Luna Olive Green',
+    previewColor: '#6f8f54',
+    cssClass: 'wp-olive',
+  },
+  {
+    id: 'silver',
+    name: 'Luna Silver',
+    previewColor: '#a6adc2',
+    cssClass: 'wp-silver',
+  },
+  {
     id: 'teal',
-    name: 'Windows 95 Classic Teal',
-    previewColor: '#018281',
+    name: 'Classic Teal',
+    previewColor: '#008080',
     cssClass: 'wp-teal',
   },
   {
-    id: 'clouds',
-    name: 'Nostalgia Clouds 95',
-    previewColor: '#4fa3d1',
-    cssClass: 'wp-clouds',
-  },
-  {
     id: 'matrix',
-    name: 'Matrix Terminal Rain',
-    previewColor: '#041a08',
+    name: 'Terminal Matrix',
+    previewColor: '#0a1f0a',
     cssClass: 'wp-matrix',
-  },
-  {
-    id: 'batik',
-    name: 'Pixel Batik Nusantara',
-    previewColor: '#1b3a5c',
-    cssClass: 'wp-batik',
-  },
-  {
-    id: 'navy',
-    name: 'Midnight Navy',
-    previewColor: '#0a192f',
-    cssClass: 'wp-navy',
   },
 ];
 
@@ -1930,31 +1930,31 @@ export const DESKTOP_ICONS = [
   {
     id: 'icon-terminal',
     appId: 'terminal',
-    label: 'MS-DOS Prompt',
+    label: 'Command Prompt',
     iconKey: 'dos',
   },
   {
     id: 'icon-ojek',
     appId: 'ojek-rush',
-    label: 'Ojek Rush 95',
+    label: 'Ojek Rush XP',
     iconKey: 'game',
   },
   {
     id: 'icon-minesweeper',
     appId: 'minesweeper',
-    label: 'Minesweeper',
+    label: 'Minesweeper XP',
     iconKey: 'minesweeper',
   },
   {
     id: 'chess',
     appId: 'chess',
-    label: 'Catur 95',
+    label: 'Catur XP',
     iconKey: 'chess',
   },
   {
     id: 'rubik',
     appId: 'rubik',
-    label: 'Rubik Solver',
+    label: 'Rubik Solver XP',
     iconKey: 'rubik',
   },
   {
@@ -1966,7 +1966,7 @@ export const DESKTOP_ICONS = [
   {
     id: 'icon-guestbook',
     appId: 'guestbook',
-    label: 'Guestbook',
+    label: 'Guest book.txt',
     iconKey: 'guestbook',
   },
   {

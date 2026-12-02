@@ -1,83 +1,92 @@
 /**
- * RizkyOS 95 - Authentic Windows 95 Pixel-Art SVG Icon Library
- * Crisp 32x32 retro pixel-styled inline SVGs with zero gradient ID collisions.
+ * RizkyOS XP - Authentic Windows XP Luna SVG Icon Library
+ * Crisp 32x32 retro SVG icons with zero gradient ID collisions.
  */
 
 const ICONS = {
-  // Classic Win95 My Computer (CRT monitor + desktop unit)
+  // Classic 2009 Windows XP My Computer (Curved CRT Monitor with Bliss + Boxed Tower)
   computer: `
-    <rect x="4" y="3" width="24" height="17" fill="#000"/>
-    <rect x="5" y="4" width="22" height="15" fill="#dfdfdf"/>
-    <rect x="6" y="5" width="20" height="13" fill="#c0c0c0"/>
-    <rect x="6" y="5" width="19" height="1" fill="#fff"/>
-    <rect x="6" y="5" width="1" height="12" fill="#fff"/>
-    <rect x="7" y="6" width="18" height="11" fill="#808080"/>
-    <rect x="8" y="7" width="16" height="9" fill="#008080"/>
-    <rect x="9" y="8" width="14" height="1" fill="#00a0a0"/>
-    <rect x="9" y="8" width="1" height="7" fill="#00a0a0"/>
-    <rect x="10" y="9" width="4" height="3" fill="#ffff00"/>
-    <rect x="15" y="10" width="6" height="1" fill="#fff"/>
-    <rect x="15" y="12" width="4" height="1" fill="#c0c0c0"/>
-    <rect x="12" y="20" width="8" height="2" fill="#808080"/>
-    <rect x="13" y="20" width="6" height="1" fill="#c0c0c0"/>
-    <rect x="2" y="22" width="28" height="7" fill="#000"/>
-    <rect x="3" y="23" width="26" height="5" fill="#c0c0c0"/>
-    <rect x="3" y="23" width="25" height="1" fill="#fff"/>
-    <rect x="3" y="23" width="1" height="4" fill="#fff"/>
-    <rect x="5" y="25" width="8" height="1" fill="#808080"/>
-    <rect x="18" y="25" width="6" height="2" fill="#808080"/>
-    <rect x="19" y="25" width="4" height="1" fill="#000"/>
-    <rect x="26" y="25" width="2" height="2" fill="#00cc00"/>
+    <!-- Boxed Desktop Tower on left/rear -->
+    <rect x="2" y="9" width="9" height="20" fill="#2c3e50"/>
+    <rect x="3" y="10" width="7" height="18" fill="#d9d6cc"/>
+    <rect x="3" y="10" width="7" height="2" fill="#f5f3ec"/>
+    <rect x="4" y="13" width="5" height="2" fill="#8b95a5"/>
+    <rect x="4" y="16" width="5" height="1" fill="#5a6475"/>
+    <rect x="4" y="21" width="2" height="2" fill="#32b832"/>
+    <rect x="7" y="21" width="2" height="2" fill="#0066e6"/>
+    <!-- Curved CRT Monitor bezel -->
+    <rect x="8" y="3" width="22" height="18" fill="#263850"/>
+    <rect x="9" y="4" width="20" height="16" fill="#ece9d8"/>
+    <rect x="9" y="4" width="19" height="1" fill="#ffffff"/>
+    <rect x="9" y="4" width="1" height="15" fill="#ffffff"/>
+    <rect x="10" y="5" width="18" height="14" fill="#9eb1cc"/>
+    <!-- Mini Bliss desktop inside CRT -->
+    <rect x="11" y="6" width="16" height="12" fill="#3a8ee6"/>
+    <rect x="12" y="7" width="5" height="2" fill="#e6f4ff"/>
+    <rect x="20" y="8" width="5" height="1" fill="#ffffff"/>
+    <rect x="11" y="12" width="16" height="4" fill="#4aa628"/>
+    <rect x="11" y="13" width="10" height="3" fill="#63be38"/>
+    <!-- Mini XP blue taskbar + green start -->
+    <rect x="11" y="16" width="16" height="2" fill="#245edb"/>
+    <rect x="11" y="16" width="4" height="2" fill="#3c9b3c"/>
+    <!-- Power LED & Stand -->
+    <rect x="25" y="19" width="2" height="1" fill="#28c828"/>
+    <rect x="15" y="21" width="8" height="3" fill="#8c96a6"/>
+    <rect x="16" y="21" width="6" height="2" fill="#d9d6cc"/>
+    <rect x="11" y="24" width="16" height="4" fill="#263850"/>
+    <rect x="12" y="25" width="14" height="2" fill="#ece9d8"/>
+    <rect x="12" y="25" width="13" height="1" fill="#ffffff"/>
   `,
 
-  // Internet Explorer 4.0 (classic blue globe + golden swooshing orbit + 'e')
+  // Windows XP Internet Explorer 6 (glossy blue 'e' + tilted golden orbital ring)
   ie: `
-    <rect x="11" y="4" width="10" height="2" fill="#003399"/>
-    <rect x="8" y="6" width="16" height="2" fill="#0055cc"/>
-    <rect x="6" y="8" width="20" height="14" fill="#0078d7"/>
-    <rect x="8" y="22" width="16" height="3" fill="#0055cc"/>
-    <rect x="11" y="25" width="10" height="2" fill="#003399"/>
-    <!-- Globe meridians / highlight -->
-    <rect x="10" y="7" width="5" height="3" fill="#4cc2ff"/>
-    <rect x="8" y="10" width="4" height="4" fill="#4cc2ff"/>
-    <rect x="16" y="8" width="6" height="4" fill="#0099ff"/>
-    <!-- Bold white 'e' letterform -->
-    <rect x="11" y="10" width="10" height="2" fill="#fff"/>
-    <rect x="10" y="12" width="3" height="8" fill="#fff"/>
-    <rect x="19" y="12" width="3" height="4" fill="#fff"/>
-    <rect x="12" y="14" width="10" height="2" fill="#fff"/>
-    <rect x="11" y="19" width="10" height="2" fill="#fff"/>
-    <rect x="19" y="18" width="2" height="2" fill="#fff"/>
-    <!-- Classic golden orbital ring swoosh -->
-    <rect x="21" y="4" width="4" height="2" fill="#ffcc00"/>
-    <rect x="24" y="6" width="3" height="3" fill="#ffcc00"/>
-    <rect x="25" y="9" width="2" height="3" fill="#ff9900"/>
-    <rect x="3" y="19" width="3" height="3" fill="#ffcc00"/>
-    <rect x="5" y="22" width="4" height="2" fill="#ffcc00"/>
-    <rect x="8" y="24" width="6" height="2" fill="#ffaa00"/>
-    <rect x="14" y="25" width="5" height="2" fill="#ff9900"/>
-    <rect x="2" y="16" width="3" height="3" fill="#ffe066"/>
+    <!-- Soft outer sky halo -->
+    <rect x="10" y="4" width="12" height="2" fill="#0d59c9"/>
+    <rect x="7" y="6" width="18" height="3" fill="#1b75e8"/>
+    <rect x="5" y="9" width="22" height="14" fill="#2489f5"/>
+    <rect x="7" y="23" width="18" height="3" fill="#1365d8"/>
+    <rect x="10" y="26" width="12" height="2" fill="#0b4ab0"/>
+    <!-- Glossy upper highlight -->
+    <rect x="10" y="6" width="9" height="3" fill="#70bfff"/>
+    <rect x="8" y="9" width="5" height="4" fill="#52afff"/>
+    <!-- Crisp white 'e' letterform -->
+    <rect x="11" y="10" width="10" height="2" fill="#ffffff"/>
+    <rect x="10" y="12" width="3" height="9" fill="#ffffff"/>
+    <rect x="19" y="12" width="3" height="4" fill="#ffffff"/>
+    <rect x="12" y="15" width="10" height="2" fill="#ffffff"/>
+    <rect x="11" y="20" width="10" height="2" fill="#ffffff"/>
+    <rect x="19" y="19" width="2" height="2" fill="#ffffff"/>
+    <!-- Iconic XP IE6 golden orbital ring -->
+    <rect x="21" y="3" width="5" height="2" fill="#ffd233"/>
+    <rect x="24" y="5" width="4" height="3" fill="#ffbb00"/>
+    <rect x="26" y="8" width="3" height="4" fill="#e69500"/>
+    <rect x="2" y="17" width="3" height="4" fill="#ffe066"/>
+    <rect x="4" y="21" width="4" height="3" fill="#ffd233"/>
+    <rect x="7" y="24" width="6" height="2" fill="#ffbb00"/>
+    <rect x="13" y="25" width="6" height="2" fill="#e69500"/>
+    <rect x="19" y="23" width="4" height="2" fill="#ffcc00"/>
   `,
 
-  // RizkyBot Messenger 95 (retro speech bubble + green buddy / AI sparkle)
+  // Windows Live / MSN Messenger XP (classic twin green & blue buddy silhouettes)
   messenger: `
-    <rect x="3" y="4" width="20" height="14" fill="#000"/>
-    <rect x="4" y="5" width="18" height="12" fill="#ffffe1"/>
-    <rect x="4" y="5" width="17" height="1" fill="#fff"/>
-    <rect x="6" y="18" width="5" height="3" fill="#000"/>
-    <rect x="7" y="17" width="3" height="3" fill="#ffffe1"/>
-    <rect x="6" y="21" width="2" height="2" fill="#000"/>
-    <!-- Chat lines inside bubble -->
-    <rect x="6" y="8" width="10" height="2" fill="#000080"/>
-    <rect x="6" y="12" width="13" height="2" fill="#008080"/>
-    <!-- Messenger buddy / AI orb bottom right -->
-    <rect x="18" y="14" width="10" height="10" fill="#000"/>
-    <rect x="19" y="15" width="8" height="8" fill="#00aa44"/>
-    <rect x="20" y="16" width="2" height="2" fill="#80ffaa"/>
-    <rect x="21" y="17" width="4" height="2" fill="#fff"/>
-    <rect x="15" y="23" width="14" height="6" fill="#000"/>
-    <rect x="16" y="24" width="12" height="4" fill="#0066cc"/>
-    <rect x="17" y="25" width="10" height="1" fill="#66b3ff"/>
+    <!-- Back Blue Buddy (right) -->
+    <rect x="17" y="5" width="7" height="7" fill="#0d4f9e"/>
+    <rect x="18" y="6" width="5" height="5" fill="#2d8cf0"/>
+    <rect x="19" y="7" width="2" height="2" fill="#99d4ff"/>
+    <rect x="14" y="13" width="13" height="11" fill="#0d4f9e"/>
+    <rect x="15" y="14" width="11" height="9" fill="#1e78e0"/>
+    <rect x="16" y="15" width="4" height="2" fill="#7ec4ff"/>
+    <!-- Front Emerald Green Buddy (left) -->
+    <rect x="8" y="9" width="8" height="8" fill="#145c1e"/>
+    <rect x="9" y="10" width="6" height="6" fill="#46c246"/>
+    <rect x="10" y="11" width="2" height="2" fill="#b8ff99"/>
+    <rect x="4" y="18" width="16" height="11" fill="#145c1e"/>
+    <rect x="5" y="19" width="14" height="9" fill="#33aa33"/>
+    <rect x="6" y="20" width="5" height="2" fill="#99f088"/>
+    <rect x="7" y="25" width="10" height="2" fill="#238823"/>
+    <!-- Subtle online chat sparkle -->
+    <rect x="23" y="21" width="5" height="5" fill="#ffffff"/>
+    <rect x="24" y="22" width="3" height="3" fill="#ffaa00"/>
   `,
 
   // MS-DOS Prompt (classic Win95 console icon with C:\>)
@@ -154,34 +163,34 @@ const ICONS = {
     <rect x="7" y="24" width="12" height="1" fill="#808080"/>
   `,
 
-  // Classic Win95 Yellow Manilla Folder
+  // Windows XP Warm Golden Folder
   folder: `
-    <rect x="3" y="6" width="11" height="3" fill="#000"/>
-    <rect x="4" y="7" width="9" height="2" fill="#ffdd55"/>
-    <rect x="2" y="9" width="28" height="18" fill="#000"/>
-    <rect x="3" y="10" width="26" height="16" fill="#ffcc33"/>
-    <rect x="3" y="10" width="25" height="1" fill="#ffffaa"/>
-    <rect x="3" y="10" width="1" height="15" fill="#ffffaa"/>
-    <rect x="3" y="25" width="26" height="1" fill="#cc8800"/>
-    <rect x="28" y="10" width="1" height="16" fill="#cc8800"/>
-    <rect x="4" y="12" width="24" height="1" fill="#e6aa11"/>
+    <rect x="3" y="6" width="11" height="3" fill="#a66e00"/>
+    <rect x="4" y="7" width="9" height="2" fill="#ffe680"/>
+    <rect x="2" y="9" width="28" height="18" fill="#a66e00"/>
+    <rect x="3" y="10" width="26" height="16" fill="#ffca3a"/>
+    <rect x="3" y="10" width="25" height="2" fill="#fff0a6"/>
+    <rect x="3" y="10" width="2" height="15" fill="#ffe57f"/>
+    <rect x="3" y="24" width="26" height="2" fill="#e09f1f"/>
+    <rect x="27" y="10" width="2" height="16" fill="#d99316"/>
+    <rect x="5" y="13" width="22" height="1" fill="#ffd966"/>
   `,
 
-  // Classic Win95 Open Folder
+  // Windows XP Open Golden Folder
   'folder-open': `
-    <rect x="3" y="6" width="10" height="3" fill="#000"/>
-    <rect x="4" y="7" width="8" height="2" fill="#e6aa11"/>
-    <rect x="2" y="9" width="23" height="16" fill="#000"/>
-    <rect x="3" y="10" width="21" height="14" fill="#cc9900"/>
+    <rect x="3" y="6" width="10" height="3" fill="#a66e00"/>
+    <rect x="4" y="7" width="8" height="2" fill="#f5c23b"/>
+    <rect x="2" y="9" width="23" height="16" fill="#a66e00"/>
+    <rect x="3" y="10" width="21" height="14" fill="#e6a617"/>
     <!-- Paper peeking out -->
-    <rect x="6" y="11" width="15" height="6" fill="#fff"/>
-    <rect x="8" y="13" width="10" height="1" fill="#808080"/>
-    <!-- Tilted front flap -->
-    <rect x="4" y="15" width="26" height="12" fill="#000"/>
-    <rect x="5" y="16" width="24" height="10" fill="#ffcc33"/>
-    <rect x="5" y="16" width="23" height="1" fill="#ffffaa"/>
-    <rect x="5" y="25" width="24" height="1" fill="#b37700"/>
-    <rect x="28" y="16" width="1" height="10" fill="#b37700"/>
+    <rect x="6" y="11" width="15" height="6" fill="#ffffff"/>
+    <rect x="8" y="13" width="10" height="1" fill="#6b93d6"/>
+    <!-- Tilted XP glossy front flap -->
+    <rect x="4" y="15" width="26" height="12" fill="#996300"/>
+    <rect x="5" y="16" width="24" height="10" fill="#ffcf48"/>
+    <rect x="5" y="16" width="23" height="2" fill="#fff2b2"/>
+    <rect x="5" y="24" width="24" height="2" fill="#d99212"/>
+    <rect x="27" y="16" width="2" height="10" fill="#d99212"/>
   `,
 
   // Classic Retro PDF Certificate / Document
@@ -217,7 +226,7 @@ const ICONS = {
     <rect x="8" y="26" width="10" height="1" fill="#c0c0c0"/>
   `,
 
-  // Retro Arcade Game / Ojek Rush 95 (green racer scooter + checkered flag)
+  // Retro Arcade Game / Ojek Rush XP (green racer scooter + checkered flag)
   game: `
     <rect x="2" y="4" width="28" height="24" fill="#000"/>
     <rect x="3" y="5" width="26" height="22" fill="#1a1a2e"/>
@@ -323,72 +332,63 @@ const ICONS = {
     <rect x="9" y="26" width="14" height="2" fill="#c0c0c0"/>
   `,
 
-  // Recycle Bin (Empty)
+  // Windows XP Recycle Bin (Empty translucent sky-blue ribbed bin)
   'recycle-empty': `
-    <rect x="7" y="5" width="18" height="3" fill="#000"/>
-    <rect x="8" y="6" width="16" height="2" fill="#dfdfdf"/>
-    <rect x="8" y="8" width="16" height="20" fill="#000"/>
-    <rect x="9" y="9" width="14" height="18" fill="#c0c0c0"/>
-    <rect x="9" y="9" width="2" height="18" fill="#fff"/>
-    <rect x="21" y="9" width="2" height="18" fill="#808080"/>
-    <!-- Mesh lines -->
-    <rect x="12" y="10" width="1" height="16" fill="#808080"/>
-    <rect x="19" y="10" width="1" height="16" fill="#808080"/>
-    <!-- Green recycle emblem -->
-    <rect x="14" y="14" width="4" height="2" fill="#009900"/>
-    <rect x="13" y="16" width="2" height="4" fill="#00aa00"/>
-    <rect x="17" y="16" width="2" height="4" fill="#00aa00"/>
-    <rect x="14" y="19" width="4" height="2" fill="#007700"/>
+    <rect x="6" y="5" width="20" height="3" fill="#2c5a8a"/>
+    <rect x="7" y="6" width="18" height="2" fill="#dceeff"/>
+    <rect x="8" y="8" width="16" height="20" fill="#2c5a8a"/>
+    <rect x="9" y="9" width="14" height="18" fill="#a8d4f5"/>
+    <rect x="9" y="9" width="3" height="18" fill="#e6f5ff"/>
+    <rect x="20" y="9" width="3" height="18" fill="#6da6d9"/>
+    <!-- Glassy XP bin ribs -->
+    <rect x="13" y="10" width="1" height="16" fill="#5b91c4"/>
+    <rect x="18" y="10" width="1" height="16" fill="#5b91c4"/>
+    <!-- Crisp green recycle emblem -->
+    <rect x="14" y="14" width="4" height="2" fill="#229922"/>
+    <rect x="13" y="16" width="2" height="4" fill="#2cb82c"/>
+    <rect x="17" y="16" width="2" height="4" fill="#2cb82c"/>
+    <rect x="14" y="19" width="4" height="2" fill="#187818"/>
   `,
 
-  // Recycle Bin (Full: overflowing crumpled papers)
+  // Windows XP Recycle Bin (Full: translucent bin overflowing with papers)
   'recycle-full': `
     <!-- Crumpled papers sticking out of top -->
-    <rect x="9" y="2" width="6" height="5" fill="#000"/>
-    <rect x="10" y="3" width="4" height="4" fill="#fff"/>
-    <rect x="15" y="1" width="7" height="6" fill="#000"/>
-    <rect x="16" y="2" width="5" height="5" fill="#ffff99"/>
-    <rect x="17" y="4" width="3" height="1" fill="#808080"/>
-    <rect x="12" y="4" width="5" height="4" fill="#dfdfdf"/>
-    <!-- Bin body -->
-    <rect x="7" y="7" width="18" height="3" fill="#000"/>
-    <rect x="8" y="8" width="16" height="2" fill="#dfdfdf"/>
-    <rect x="8" y="10" width="16" height="18" fill="#000"/>
-    <rect x="9" y="11" width="14" height="16" fill="#c0c0c0"/>
-    <rect x="9" y="11" width="2" height="16" fill="#fff"/>
-    <rect x="21" y="11" width="2" height="16" fill="#808080"/>
-    <rect x="12" y="12" width="1" height="14" fill="#808080"/>
-    <rect x="19" y="12" width="1" height="14" fill="#808080"/>
-    <!-- Green recycle emblem -->
-    <rect x="14" y="16" width="4" height="2" fill="#009900"/>
-    <rect x="13" y="18" width="2" height="4" fill="#00aa00"/>
-    <rect x="17" y="18" width="2" height="4" fill="#00aa00"/>
-    <rect x="14" y="21" width="4" height="2" fill="#007700"/>
+    <rect x="8" y="2" width="7" height="5" fill="#46688a"/>
+    <rect x="9" y="3" width="5" height="4" fill="#ffffff"/>
+    <rect x="15" y="1" width="8" height="6" fill="#46688a"/>
+    <rect x="16" y="2" width="6" height="5" fill="#fff5b8"/>
+    <rect x="17" y="4" width="4" height="1" fill="#88a2bd"/>
+    <rect x="12" y="4" width="5" height="4" fill="#e8f2fc"/>
+    <!-- Translucent sky-blue XP bin body -->
+    <rect x="6" y="7" width="20" height="3" fill="#2c5a8a"/>
+    <rect x="7" y="8" width="18" height="2" fill="#dceeff"/>
+    <rect x="8" y="10" width="16" height="18" fill="#2c5a8a"/>
+    <rect x="9" y="11" width="14" height="16" fill="#a8d4f5"/>
+    <rect x="9" y="11" width="3" height="16" fill="#e6f5ff"/>
+    <rect x="20" y="11" width="3" height="16" fill="#6da6d9"/>
+    <rect x="13" y="12" width="1" height="14" fill="#5b91c4"/>
+    <rect x="18" y="12" width="1" height="14" fill="#5b91c4"/>
+    <!-- Crisp green recycle emblem -->
+    <rect x="14" y="16" width="4" height="2" fill="#229922"/>
+    <rect x="13" y="18" width="2" height="4" fill="#2cb82c"/>
+    <rect x="17" y="18" width="2" height="4" fill="#2cb82c"/>
+    <rect x="14" y="21" width="4" height="2" fill="#187818"/>
   `,
 
-  // Iconic Windows 95 4-Pane Flying Flag Logo
+  // Iconic Windows XP 4-Quadrant Waving Flag Logo
   start: `
-    <!-- Speed trail pixels -->
-    <rect x="2" y="8" width="2" height="2" fill="#000"/>
-    <rect x="5" y="7" width="2" height="2" fill="#ff0000"/>
-    <rect x="2" y="13" width="2" height="2" fill="#000"/>
-    <rect x="5" y="12" width="2" height="2" fill="#0080ff"/>
-    <rect x="2" y="18" width="2" height="2" fill="#000"/>
-    <rect x="5" y="18" width="2" height="2" fill="#000"/>
-    <!-- Flag outline -->
-    <rect x="9" y="5" width="20" height="20" fill="#000"/>
-    <!-- Top-left Red pane -->
-    <rect x="10" y="6" width="8" height="8" fill="#ff2a00"/>
-    <rect x="10" y="6" width="3" height="2" fill="#ff7755"/>
-    <!-- Top-right Green pane -->
-    <rect x="20" y="7" width="8" height="8" fill="#00b020"/>
-    <rect x="20" y="7" width="3" height="2" fill="#66e077"/>
-    <!-- Bottom-left Blue pane -->
-    <rect x="10" y="16" width="8" height="8" fill="#0078e7"/>
-    <rect x="10" y="16" width="3" height="2" fill="#66b8ff"/>
-    <!-- Bottom-right Yellow pane -->
-    <rect x="20" y="17" width="8" height="7" fill="#ffcc00"/>
-    <rect x="20" y="17" width="3" height="2" fill="#ffee77"/>
+    <!-- Top-Left Red/Orange waving pane -->
+    <polygon points="4,7 15,5 13,15 2,16" fill="#f25022" stroke="#992008" stroke-width="1"/>
+    <polygon points="5,8 12,7 11,10 4,11" fill="#ff8559"/>
+    <!-- Top-Right Emerald Green waving pane -->
+    <polygon points="17,6 29,8 27,18 15,16" fill="#7fba00" stroke="#3f6e00" stroke-width="1"/>
+    <polygon points="18,8 25,9 24,12 17,11" fill="#b4e84a"/>
+    <!-- Bottom-Left Royal Blue waving pane -->
+    <polygon points="2,18 13,17 11,27 1,26" fill="#00a4ef" stroke="#005599" stroke-width="1"/>
+    <polygon points="3,19 10,19 9,22 2,22" fill="#66d4ff"/>
+    <!-- Bottom-Right Golden Yellow waving pane -->
+    <polygon points="15,18 27,20 25,29 13,27" fill="#ffb900" stroke="#9e6b00" stroke-width="1"/>
+    <polygon points="16,20 23,21 22,24 15,23" fill="#ffe169"/>
   `,
 
   // Sound On (classic speaker + blue sound waves)

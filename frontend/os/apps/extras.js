@@ -10,7 +10,7 @@ const MOOD_OPTIONS = [
   { id: 'friendly', badge: ':-)', label: 'Friendly' },
   { id: 'excited', badge: ':-D', label: 'Happy' },
   { id: 'cool', badge: '8-)', label: 'Cool' },
-  { id: 'retro', badge: ';-)', label: 'Retro 95' },
+  { id: 'retro', badge: ';-)', label: 'Nostalgia 09' },
   { id: 'focused', badge: 'B-)', label: 'Builder' },
 ];
 
@@ -41,8 +41,8 @@ function safeStorageSet(key, value) {
 }
 
 function getAndIncrementHitCounter() {
-  let count = parseInt(safeStorageGet(GB_HITS_KEY, '1995'), 10);
-  if (!Number.isFinite(count) || count < 1995) count = 1995;
+  let count = parseInt(safeStorageGet(GB_HITS_KEY, '2009'), 10);
+  if (!Number.isFinite(count) || count < 2009) count = 2009;
   try {
     if (!sessionStorage.getItem(GB_SESSION_HIT_KEY)) {
       count += 1;
@@ -123,12 +123,12 @@ async function copyText(text) {
 }
 
 // ============================================================================
-// APP 1: GUEST BOOK.TXT - AUTHENTIC 1995 NOTEPAD GUESTBOOK (RIZKYBOOK 95)
+// APP 1: GUEST BOOK.TXT - AUTHENTIC NOTEPAD GUESTBOOK (RIZKYBOOK XP)
 // ============================================================================
 
 export const guestbookApp = {
   id: 'guestbook',
-  title: 'Guest book.txt - RizkyBook 95',
+  title: 'RizkyBook XP - Guest book.txt',
   icon: 'guestbook',
   width: 560,
   height: 510,
@@ -379,8 +379,8 @@ Sign above to append your message to Guest book.txt
         nameInput.focus();
       } else if (act === 'export') {
         const txt = buildPlainTextTranscript(getAllEntries());
-        downloadTextFile('Guest_book_RizkyOS95.txt', txt);
-        winApi.setStatus('Exported Guest_book_RizkyOS95.txt');
+        downloadTextFile('Guest_book_RizkyOS_XP.txt', txt);
+        winApi.setStatus('Exported Guest_book_RizkyOS_XP.txt');
       } else if (act === 'close') {
         winApi.close();
       } else if (act === 'toggle-signbar') {
@@ -398,7 +398,7 @@ Sign above to append your message to Guest book.txt
           title: 'About Guest book.txt',
           icon: 'guestbook',
           message:
-            `Guest book.txt - RizkyBook 95\n` +
+            `RizkyBook XP - Guest book.txt\n` +
             `Public Visitor Log for ${PROFILE?.fullName || 'Rizky Alviando'} (${siteDomain}).\n\n` +
             `Catatan yang kamu kirim disimpan di localStorage browser ini dan dapat diekspor ke berkas teks polos (.txt).`,
           buttons: ['OK'],
@@ -494,7 +494,7 @@ Sign above to append your message to Guest book.txt
 };
 
 // ============================================================================
-// APP 2: DISPLAY PROPERTIES - AUTHENTIC WIN95 CONTROL PANEL DIALOG
+// APP 2: DISPLAY PROPERTIES - AUTHENTIC WINDOWS XP CONTROL PANEL DIALOG
 // ============================================================================
 
 export const displayApp = {
@@ -511,7 +511,7 @@ export const displayApp = {
   onOpen(containerEl, winApi) {
     const wallpapers = Array.isArray(WALLPAPERS) && WALLPAPERS.length > 0
       ? WALLPAPERS
-      : [{ id: 'teal', name: 'Windows 95 Classic Teal', previewColor: '#018281', cssClass: 'wp-teal' }];
+      : [{ id: 'bliss', name: 'Windows XP Bliss (Default)', previewColor: '#3a8ee6', cssClass: 'wp-bliss' }];
 
     const siteDomain = getSiteDomain();
     let activeTab = 'background';
@@ -546,10 +546,11 @@ export const displayApp = {
                     <span class="disp-mini-start"></span>
                   </div>
                   <div class="disp-mini-scanlines" data-disp="scanlines" hidden></div>
+                  <div class="disp-monitor-glare" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="disp-monitor-chin">
-                <span class="disp-monitor-brand">RIZKYTRON 95</span>
+                <span class="disp-monitor-brand">CRT MONITOR 2009</span>
                 <span class="disp-monitor-led" title="Power ON"></span>
               </div>
               <div class="disp-monitor-neck"></div>
@@ -571,7 +572,7 @@ export const displayApp = {
                     aria-selected="${wp.id === draftWp ? 'true' : 'false'}"
                     data-wp-id="${escapeHtml(wp.id)}"
                   >
-                    <span class="disp-wp-swatch" style="background:${escapeHtml(wp.previewColor || '#018281')}"></span>
+                    <span class="disp-wp-swatch" style="background:${escapeHtml(wp.previewColor || '#3a8ee6')}"></span>
                     <span class="disp-wp-name">${escapeHtml(wp.name || wp.id)}</span>
                   </button>`
                   )
@@ -586,11 +587,11 @@ export const displayApp = {
               <legend>CRT Display &amp; Audio</legend>
               <label class="disp-check-row">
                 <input type="checkbox" data-disp="crt-check" ${draftCrt ? 'checked' : ''} />
-                <span>Enable CRT Scanlines &amp; Aperture Grille</span>
+                <span>Enable 2009 Curved CRT Scanlines &amp; Vignette</span>
               </label>
               <label class="disp-check-row">
                 <input type="checkbox" data-disp="sound-check" ${draftSoundOn ? 'checked' : ''} />
-                <span>Enable Windows 95 System Sound Effects</span>
+                <span>Enable Windows XP System Sound Effects</span>
               </label>
               <div class="disp-action-row">
                 <button type="button" class="win95-btn" data-disp-action="test-sound">Test Startup Chime</button>
@@ -612,10 +613,10 @@ export const displayApp = {
               <div class="disp-sys-row">
                 <div class="disp-sys-icon">${getIconSVG('computer', 32)}</div>
                 <div class="disp-sys-info">
-                  <div><strong>RizkyOS 95</strong> (Version 4.00.950)</div>
+                  <div><strong>RizkyOS XP</strong> (Windows XP Pro SP3)</div>
+                  <div>Hardware: 2009 PC Tower + Curved CRT</div>
                   <div>Registered to: ${escapeHtml(PROFILE?.fullName || 'Rizky Alviando')}</div>
                   <div>Domain: ${escapeHtml(siteDomain)}</div>
-                  <div>Co-Processor: Groq LLM + ITS Math FPU</div>
                 </div>
               </div>
             </fieldset>
@@ -654,7 +655,7 @@ export const displayApp = {
     function syncPreview() {
       const wp = wallpapers.find((w) => w.id === draftWp) || wallpapers[0];
       screenEl.className = `disp-monitor-screen ${wp.cssClass || ''}`.trim();
-      screenEl.style.backgroundColor = wp.previewColor || '#018281';
+      screenEl.style.backgroundColor = wp.previewColor || '#3a8ee6';
       scanlinesEl.hidden = !draftCrt;
 
       wpItems.forEach((btn) => {
@@ -764,7 +765,7 @@ export const displayApp = {
           winApi.setStatus('System audio is muted. Enable Audio & Apply first.');
         } else {
           sound.playStartup();
-          winApi.setStatus('Playing Windows 95 startup chime...');
+          winApi.setStatus('Playing Windows XP startup chime...');
         }
       } else if (action === 'matrix') {
         sound.playClick();

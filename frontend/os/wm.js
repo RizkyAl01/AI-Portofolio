@@ -1,72 +1,85 @@
 /**
- * RizkyOS 95 - Core Window Manager, Desktop Shell, BIOS POST & Easter Eggs
- * Inspired by InspiredOS & authentic Windows 95 (4.00.950).
+ * RizkyOS XP - Core Window Manager, Desktop Shell, XP Boot & Easter Eggs
+ * Authentic Windows XP Professional SP3 (Luna Blue, 2009 CRT Monitor Era).
  */
 
 import { getIconSVG } from './icons.js';
 import { sound } from './sound.js';
 
-const STORAGE_WP = 'rizkyos_wallpaper';
+const STORAGE_WP = 'rizkyos_xp_wallpaper';
 const STORAGE_CRT = 'rizkyos_crt';
 const SESSION_BOOTED = 'rizkyos_booted';
-const VALID_WALLPAPERS = ['teal', 'clouds', 'matrix', 'batik', 'navy'];
+const VALID_WALLPAPERS = ['bliss', 'olive', 'silver', 'teal', 'matrix', 'clouds', 'batik', 'navy'];
 const KONAMI_SEQ = [
   'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
   'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
   'b', 'a',
 ];
 
-// Crisp inline SVG glyphs for classic Win95 titlebar controls
+// Crisp inline SVG glyphs for Windows XP Luna titlebar controls
 const CTRL_GLYPHS = {
-  minimize: '<svg viewBox="0 0 10 10" width="9" height="9" shape-rendering="crispEdges"><rect x="1" y="7" width="7" height="2" fill="currentColor"/></svg>',
-  maximize: '<svg viewBox="0 0 10 10" width="9" height="9" shape-rendering="crispEdges"><rect x="1" y="1" width="8" height="2" fill="currentColor"/><rect x="1" y="1" width="1" height="8" fill="currentColor"/><rect x="8" y="1" width="1" height="8" fill="currentColor"/><rect x="1" y="8" width="8" height="1" fill="currentColor"/></svg>',
-  restore: '<svg viewBox="0 0 10 10" width="9" height="9" shape-rendering="crispEdges"><rect x="3" y="1" width="6" height="2" fill="currentColor"/><rect x="8" y="1" width="1" height="5" fill="currentColor"/><rect x="3" y="1" width="1" height="2" fill="currentColor"/><rect x="1" y="3" width="6" height="2" fill="currentColor"/><rect x="1" y="3" width="1" height="6" fill="currentColor"/><rect x="6" y="3" width="1" height="6" fill="currentColor"/><rect x="1" y="8" width="6" height="1" fill="currentColor"/></svg>',
-  close: '<svg viewBox="0 0 10 10" width="9" height="9" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v2H8v1H7v2h1v1h1v2H7V8H6V7H4v1H3v1H1V7h1V6h1V4H2V3H1V1z" fill="currentColor"/></svg>',
+  minimize: '<svg viewBox="0 0 10 10" width="10" height="10" shape-rendering="crispEdges"><rect x="1" y="7" width="7" height="2" fill="currentColor"/></svg>',
+  maximize: '<svg viewBox="0 0 10 10" width="10" height="10" shape-rendering="crispEdges"><rect x="1" y="1" width="8" height="2" fill="currentColor"/><rect x="1" y="1" width="1" height="8" fill="currentColor"/><rect x="8" y="1" width="1" height="8" fill="currentColor"/><rect x="1" y="8" width="8" height="1" fill="currentColor"/></svg>',
+  restore: '<svg viewBox="0 0 10 10" width="10" height="10" shape-rendering="crispEdges"><rect x="3" y="1" width="6" height="2" fill="currentColor"/><rect x="8" y="1" width="1" height="5" fill="currentColor"/><rect x="3" y="1" width="1" height="2" fill="currentColor"/><rect x="1" y="3" width="6" height="2" fill="currentColor"/><rect x="1" y="3" width="1" height="6" fill="currentColor"/><rect x="6" y="3" width="1" height="6" fill="currentColor"/><rect x="1" y="8" width="6" height="1" fill="currentColor"/></svg>',
+  close: '<svg viewBox="0 0 10 10" width="10" height="10" shape-rendering="crispEdges"><path d="M1 1h2v1h1v1h2V2h1V1h2v2H8v1H7v2h1v1h1v2H7V8H6V7H4v1H3v1H1V7h1V6h1V4H2V3H1V1z" fill="currentColor"/></svg>',
 };
 
+// Left white column pinned apps in the authentic 2-column Windows XP Start Menu
+const XP_PINNED_APPS = [
+  { label: 'Internet Explorer 6', sub: 'RizkySearch & Editorial Portfolio', icon: 'ie', appId: 'browser' },
+  { label: 'Windows Live Messenger', sub: 'RizkyBot AI Chat', icon: 'messenger', appId: 'messenger' },
+  { divider: true },
+  { label: 'Rizky Explorer', sub: 'C:\\Rizky Files & Certificates', icon: 'computer', appId: 'explorer' },
+  { label: 'Command Prompt (cmd.exe)', sub: 'Interactive CLI', icon: 'dos', appId: 'terminal' },
+  { label: 'Catur XP', sub: 'Lawan Rizky AI', icon: 'chess', appId: 'chess' },
+  { label: 'Rubik Solver XP', sub: '3x3 Cube Solver', icon: 'rubik', appId: 'rubik' },
+];
+
 const DEFAULT_START_MENU = [
+  {
+    label: 'My Documents',
+    icon: 'documents',
+    children: [
+      { label: 'README.txt', icon: 'notepad', appId: 'notepad', args: { doc: 'readme' } },
+      { label: 'CV Rizky Alviando (PDF)', icon: 'pdf', appId: 'pdf-viewer', args: { title: 'CV Rizky Alviando', file: 'assets/certs/Portofolio_ML_AI_Rizky_Alviando.pdf' } },
+      { label: 'Certificates Folder', icon: 'folder', appId: 'explorer', args: { path: 'C:\\Rizky\\Certificates' } },
+    ],
+  },
   {
     label: 'Programs',
     icon: 'programs',
     children: [
-      { label: 'RizkyBot AI Messenger', icon: 'messenger', appId: 'messenger' },
-      { label: 'Internet Explorer 4.0', icon: 'ie', appId: 'browser' },
-      { label: 'My Computer', icon: 'computer', appId: 'explorer' },
-      { label: 'MS-DOS Prompt', icon: 'dos', appId: 'terminal' },
-      { label: 'WordPad (CV)', icon: 'wordpad', appId: 'notepad', args: { doc: 'cv' } },
-      { label: '3D Room - Open World', icon: 'room3d', appId: 'room3d' },
-    ],
-  },
-  {
-    label: 'Documents',
-    icon: 'documents',
-    children: [
-      { label: 'README.txt', icon: 'notepad', appId: 'notepad', args: { doc: 'readme' } },
-      { label: 'CV Rizky Alviando', icon: 'wordpad', appId: 'notepad', args: { doc: 'cv' } },
-      { label: 'Certificates Folder', icon: 'folder', appId: 'explorer', args: { path: 'C:\\Rizky\\Certificates' } },
+      { label: 'Windows Live Messenger', icon: 'messenger', appId: 'messenger' },
+      { label: 'Internet Explorer 6', icon: 'ie', appId: 'browser' },
+      { label: 'Rizky Explorer', icon: 'computer', appId: 'explorer' },
+      { label: 'Command Prompt (cmd.exe)', icon: 'dos', appId: 'terminal' },
+      { label: 'Ruang 3D (Open World)', icon: 'room3d', appId: 'room3d' },
+      { label: 'Guest book.txt', icon: 'guestbook', appId: 'guestbook' },
     ],
   },
   {
     label: 'Games',
     icon: 'game',
     children: [
-      { label: 'Ojek Rush 95', icon: 'game', appId: 'ojek-rush' },
-      { label: 'Minesweeper 95', icon: 'minesweeper', appId: 'minesweeper' },
+      { label: 'Ojek Rush XP', icon: 'game', appId: 'ojek-rush' },
+      { label: 'Minesweeper XP', icon: 'minesweeper', appId: 'minesweeper' },
+      { label: 'Catur XP', icon: 'chess', appId: 'chess' },
+      { label: 'Rubik Solver XP', icon: 'rubik', appId: 'rubik' },
     ],
   },
+  { divider: true },
+  { label: 'Display Properties', icon: 'display', appId: 'display' },
+  { label: 'Ruang 3D', icon: 'room3d', appId: 'room3d' },
   {
     label: 'Settings',
     icon: 'settings',
     children: [
       { label: 'Display Properties', icon: 'display', appId: 'display' },
       { label: 'Cascade Windows', icon: 'programs', action: 'cascade' },
-      { label: 'Toggle CRT Scanlines', icon: 'crt', action: 'toggle-crt' },
+      { label: 'Toggle CRT Monitor', icon: 'crt', action: 'toggle-crt' },
       { label: 'Toggle Sound', icon: 'sound-on', action: 'toggle-sound' },
     ],
   },
-  { label: 'RizkyBook Guestbook', icon: 'guestbook', appId: 'guestbook' },
-  { divider: true },
-  { label: 'Shut Down...', icon: 'shutdown', action: 'shutdown' },
 ];
 
 function escapeHtml(str) {
@@ -151,10 +164,10 @@ const state = {
   activeWinId: null,
   cascadeIndex: 0,
 
-  wallpaper: VALID_WALLPAPERS.includes(readStorage(STORAGE_WP, 'teal'))
-    ? readStorage(STORAGE_WP, 'teal')
-    : 'teal',
-  // Global CRT overlay ON by default (toggleable cleanly from tray / Display Properties)
+  wallpaper: VALID_WALLPAPERS.includes(readStorage(STORAGE_WP, 'bliss'))
+    ? readStorage(STORAGE_WP, 'bliss')
+    : 'bliss',
+  // Global 2009 CRT Monitor overlay ON by default (toggleable cleanly from tray / Display Properties)
   crtEnabled: readStorage(STORAGE_CRT, 'true') !== 'false',
 
   // DOM references
@@ -168,6 +181,7 @@ const state = {
   startBtnEl: null,
   taskbarWindowsEl: null,
   startMenuEl: null,
+  startLeftEl: null,
   startListEl: null,
   contextMenuEl: null,
   clockEl: null,
@@ -191,7 +205,7 @@ const state = {
   mobileStartStack: [],
 
   // Dynamic idle / unfocused document title easter eggs
-  baseTitle: 'RizkyOS 95 - Rizky Alviando',
+  baseTitle: 'RizkyOS XP - Rizky Alviando',
   idleTimer: null,
   hiddenTitleTimer: null,
   hiddenTitleIdx: 0,
@@ -492,10 +506,71 @@ function createStartRowElement(item, isMobileMode) {
   return wrap;
 }
 
+function renderPinnedStartItems() {
+  if (!state.startLeftEl) return;
+  state.startLeftEl.innerHTML = '';
+
+  for (const item of XP_PINNED_APPS) {
+    if (item.divider) {
+      const sep = document.createElement('div');
+      sep.className = 'os-start-sep';
+      sep.setAttribute('role', 'separator');
+      state.startLeftEl.appendChild(sep);
+      continue;
+    }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'os-start-item-wrap';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'os-start-item';
+    btn.innerHTML =
+      `<span class="os-start-item-icon">${getIconSVG(item.icon || 'file', 24)}</span>` +
+      `<span class="os-xp-start-pinned-meta">` +
+      `<span class="os-xp-start-pinned-title">${escapeHtml(item.label)}</span>` +
+      (item.sub ? `<span class="os-xp-start-pinned-sub">${escapeHtml(item.sub)}</span>` : '') +
+      `</span>`;
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sound.playClick();
+      executeMenuAction(item);
+    });
+
+    wrap.appendChild(btn);
+    state.startLeftEl.appendChild(wrap);
+  }
+}
+
+function filterXpRightColumnItems(items) {
+  const filtered = [];
+  for (const item of items) {
+    if (!item) continue;
+    // Shutdown / Turn Off lives in the dedicated XP Start Menu bottom blue footer
+    if (item.action === 'shutdown' || /^(shut\s+down|turn\s+off)/i.test(String(item.label || ''))) {
+      continue;
+    }
+    filtered.push(item);
+  }
+  while (filtered.length > 0 && (filtered[filtered.length - 1].divider || filtered[filtered.length - 1].type === 'separator')) {
+    filtered.pop();
+  }
+  return filtered;
+}
+
 function renderStartMenuItems(items, mobileTitle = null) {
   if (!state.startListEl) return;
   state.startListEl.innerHTML = '';
   const isMobileMode = RizkyOS.isMobile();
+
+  if (state.startLeftEl) {
+    const showLeft = !(isMobileMode && state.mobileStartStack.length > 0);
+    state.startLeftEl.style.display = showLeft ? '' : 'none';
+    if (showLeft && state.startLeftEl.childElementCount === 0) {
+      renderPinnedStartItems();
+    }
+  }
 
   if (isMobileMode && state.mobileStartStack.length > 0) {
     const backBtn = document.createElement('button');
@@ -516,7 +591,8 @@ function renderStartMenuItems(items, mobileTitle = null) {
     state.startListEl.appendChild(backBtn);
   }
 
-  for (const item of items) {
+  const listToRender = state.mobileStartStack.length === 0 ? filterXpRightColumnItems(items) : items;
+  for (const item of listToRender) {
     state.startListEl.appendChild(createStartRowElement(item, isMobileMode));
   }
 }
@@ -894,7 +970,7 @@ function updateTrayClock() {
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, '0');
   const mm = String(now.getMinutes()).padStart(2, '0');
-  state.clockEl.textContent = `${hh}:${mm}`;
+  state.clockEl.textContent = RizkyOS.isMobile() ? `${hh}:${mm}` : `${hh}:${mm} WIB`;
   let dateLabel;
   try {
     dateLabel = now.toLocaleDateString('id-ID', {
@@ -1058,7 +1134,7 @@ function startMatrixRain() {
 
   const ctx = state.matrixCanvasEl.getContext('2d');
   if (!ctx) return;
-  const chars = '01RIZKYAIITS95アイウエオカキクケコサシスセソタチツテト∑πλΔ';
+  const chars = '01RIZKYAIITSXPアイウエオカキクケコサシスセソタチツテト∑πλΔ';
 
   const draw = (ts) => {
     if (!state.matrixRunning) return;
@@ -1147,17 +1223,17 @@ function runBootSequence() {
   const overlay = document.createElement('div');
   overlay.className = 'os-boot-overlay';
   overlay.setAttribute('role', 'status');
-  overlay.setAttribute('aria-label', 'RizkyOS 95 Boot Sequence');
+  overlay.setAttribute('aria-label', 'RizkyOS XP Boot Sequence');
 
   overlay.innerHTML = `
     <div class="os-bios-stage">
       <div>
         <div class="os-bios-top">
           <div>
-            <div class="os-bios-header-title">RizkyOS 95 Award Modular BIOS v4.51PG, An Energy Star Ally</div>
-            <div>Copyright (C) 1995-2026, Rizky Alviando Engineering Inc.</div>
-            <div style="margin-top:6px;">CPU : Intel Pentium(R) MMX 233MHz + Groq LPU Co-Processor</div>
-            <div style="margin-top:4px;">Memory Test : <span class="os-bios-mem">00000K</span></div>
+            <div class="os-bios-header-title">RizkyOS XP Award Modular BIOS v6.00PG, An Energy Star Ally</div>
+            <div>Copyright (C) 2001-2026, Rizky Alviando Engineering Inc.</div>
+            <div style="margin-top:6px;">CPU : Intel(R) Core(TM)2 Quad (2009 Boxed Tower) + Groq LPU</div>
+            <div style="margin-top:4px;">Memory Test : <span class="os-bios-mem">0000MB</span></div>
           </div>
           <div class="os-bios-epa">   ___  ___  ___
   | __|| _ \\/ _ \\
@@ -1168,24 +1244,36 @@ function runBootSequence() {
         <div class="os-bios-lines"></div>
       </div>
       <div class="os-bios-footer">
-        <span>09/03/1995-i430VX-RIZKY95-AI-00</span>
+        <span>07/14/2009-G31M-RIZKYXP-SP3-00</span>
         <span class="os-bios-skip-hint">Click or press ENTER / SPACE / ESC to skip boot</span>
       </div>
     </div>
-    <div class="os-splash-stage">
-      <div class="os-splash-card">
-        <div class="os-splash-flag" aria-hidden="true">
-          <div class="os-splash-flag-q1"></div>
-          <div class="os-splash-flag-q2"></div>
-          <div class="os-splash-flag-q3"></div>
-          <div class="os-splash-flag-q4"></div>
+    <div class="os-xp-boot-stage">
+      <div class="os-xp-boot-logo-wrap">
+        <div>${getIconSVG('start', 64)}</div>
+        <div class="os-xp-boot-wordmark">
+          <span>RizkyOS</span><span class="os-xp-boot-sup">XP</span>
         </div>
-        <div class="os-splash-brand">RizkyOS <span>95</span></div>
-        <div class="os-splash-sub">AI Engineer Edition - Starting Windows 95...</div>
-        <div class="os-splash-progress" aria-hidden="true">
-          <div class="os-splash-progress-fill"></div>
+        <div class="os-xp-boot-edition">Professional SP3</div>
+      </div>
+      <div class="os-xp-boot-bar" aria-hidden="true">
+        <div class="os-xp-boot-runner">
+          <div class="os-xp-boot-block"></div>
+          <div class="os-xp-boot-block"></div>
+          <div class="os-xp-boot-block"></div>
         </div>
       </div>
+      <div class="os-xp-boot-copy">
+        <span>Copyright &copy; Rizky Alviando</span>
+        <span>Click or press ENTER to skip</span>
+      </div>
+    </div>
+    <div class="os-xp-welcome-stage">
+      <div class="os-xp-welcome-top"></div>
+      <div class="os-xp-welcome-center">
+        <div class="os-xp-welcome-text">welcome</div>
+      </div>
+      <div class="os-xp-welcome-bottom"></div>
     </div>
   `;
 
@@ -1196,7 +1284,8 @@ function runBootSequence() {
   const memEl = overlay.querySelector('.os-bios-mem');
   const linesEl = overlay.querySelector('.os-bios-lines');
   const biosStage = overlay.querySelector('.os-bios-stage');
-  const splashStage = overlay.querySelector('.os-splash-stage');
+  const xpBootStage = overlay.querySelector('.os-xp-boot-stage');
+  const welcomeStage = overlay.querySelector('.os-xp-welcome-stage');
 
   // Skip listener (click, Enter, Space, Escape)
   const onSkipClick = () => finishBootSequence(true);
@@ -1213,31 +1302,30 @@ function runBootSequence() {
     window.removeEventListener('keydown', onSkipKey);
   };
 
-  // Phase 1A: Memory test counter 00000K -> 65536K OK (~780ms)
+  // Phase 1A: 2009 DDR2 Memory test counter 0000MB -> 2048MB DDR2 OK (~600ms)
   const memStart = performance.now();
-  const memDuration = 780;
+  const memDuration = 600;
   const tickMem = (now) => {
     if (!state.bootActive) return;
     const t = Math.min(1, (now - memStart) / memDuration);
-    const kb = Math.floor(t * 65536);
+    const mb = Math.floor(t * 2048);
     if (t < 1) {
-      memEl.textContent = `${String(kb).padStart(5, '0')}K`;
+      memEl.textContent = `${String(mb).padStart(4, '0')}MB`;
       state.bootRaf = requestAnimationFrame(tickMem);
     } else {
-      memEl.innerHTML = '<span class="os-bios-ok">65536K OK</span>';
-      sound.playBeep(1000, 0.055);
+      memEl.innerHTML = '<span class="os-bios-ok">2048MB DDR2 OK</span>';
+      sound.playBeep(1000, 0.05);
     }
   };
   state.bootRaf = requestAnimationFrame(tickMem);
 
-  // Phase 1B: Hardware & AI Co-Processor POST detection lines
+  // Phase 1B: 2009 Desktop Tower POST lines (~1.8s total)
   const postLines = [
-    { delay: 420,  html: 'Detecting Primary Master   ... <span class="os-bios-accent">C:\\RIZKY_AI_ENGINEER</span> [UDMA-33]' },
-    { delay: 780,  html: 'Detecting Primary Slave    ... D:\\PORTFOLIO_CERTS_CDROM [14 TRACKS]' },
-    { delay: 1120, html: 'GROQ_LLM_CO-PROCESSOR      ... <span class="os-bios-ok">DETECTED</span> (QWEN / LLAMA READY)' },
-    { delay: 1420, html: 'ITS_MATH_FPU               ... <span class="os-bios-ok">CUM LAUDE OK</span> (IPK 3.67/4.00)' },
-    { delay: 1680, html: 'KOMDIGI_AI_ECOSYSTEM_BUS   ... <span class="os-bios-ok">ONLINE</span>' },
-    { delay: 1920, html: 'Booting RIZKYOS95.SYS      ... <span class="os-bios-warn">STARTING WINDOWS 95</span><span class="os-bios-cursor"></span>' },
+    { delay: 320,  html: 'CRT Monitor Display        ... <span class="os-bios-accent">1024x768 @ 85Hz</span> [CURVED TUBE]' },
+    { delay: 620,  html: 'Detecting SATA Primary     ... <span class="os-bios-accent">C:\\RIZKY_AI_ENGINEER</span> [NTFS]' },
+    { delay: 920,  html: 'GROQ_LLM_CO-PROCESSOR      ... <span class="os-bios-ok">DETECTED</span> (QWEN / LLAMA READY)' },
+    { delay: 1200, html: 'ITS_MATH_FPU               ... <span class="os-bios-ok">CUM LAUDE OK</span> (IPK 3.67/4.00)' },
+    { delay: 1480, html: 'Loading NTLDR / RIZKYOS XP ... <span class="os-bios-warn">STARTING WINDOWS XP</span><span class="os-bios-cursor"></span>' },
   ];
 
   for (const line of postLines) {
@@ -1252,20 +1340,29 @@ function runBootSequence() {
     );
   }
 
-  // Phase 2: Classic Win95 Splash (~2.25s -> ~3.2s)
+  // Phase 2: Iconic Windows XP Black Boot Screen with 3 sliding blue blocks (1.8s -> 3.4s)
   state.bootTimers.push(
     setTimeout(() => {
       if (!state.bootActive) return;
       biosStage.style.display = 'none';
-      splashStage.classList.add('is-active');
-    }, 2250)
+      xpBootStage.classList.add('is-active');
+    }, 1800)
   );
 
-  // Phase 3: Reveal Desktop (~3.2s)
+  // Phase 3: Classic XP Sky-Blue "welcome" Screen (3.4s -> 4.1s)
+  state.bootTimers.push(
+    setTimeout(() => {
+      if (!state.bootActive) return;
+      xpBootStage.classList.remove('is-active');
+      welcomeStage.classList.add('is-active');
+    }, 3400)
+  );
+
+  // Reveal Bliss Desktop (~4.1s)
   state.bootTimers.push(
     setTimeout(() => {
       finishBootSequence(false);
-    }, 3200)
+    }, 4100)
   );
 }
 
@@ -1274,8 +1371,8 @@ function runBootSequence() {
    ========================================================================== */
 
 const HIDDEN_TITLES = [
-  'RizkyOS 95 - Minimized to System Tray',
-  'It is now safe to return to RizkyOS 95',
+  'RizkyOS XP - Minimized to System Tray',
+  'It is now safe to return to RizkyOS XP',
   'RizkyBot AI: menunggu pesan kamu...',
 ];
 
@@ -1300,7 +1397,7 @@ function resetIdleTitleTimer() {
   state.idleTimer = setTimeout(() => {
     if (!document.hidden && !state.bootActive) {
       state.isIdleTitle = true;
-      document.title = 'RizkyOS 95 - Screensaver Standby...';
+      document.title = 'RizkyOS XP - Screensaver Standby...';
     }
   }, 60000);
 }
@@ -1448,12 +1545,12 @@ function attachGlobalListeners() {
           sound.playStartup();
           RizkyOS.triggerMatrixEasterEgg(true);
           RizkyOS.showDialog({
-            title: 'Cheat Code Activated - RizkyOS 95',
+            title: 'Cheat Code Activated - RizkyOS XP',
             icon: 'ai',
             message:
               'KONAMI CODE UNLOCKED!\n\n' +
               'Matrix Digital Rain mode telah diaktifkan di desktop.\n' +
-              'Ketik "matrix" di MS-DOS Prompt atau jalankan lagi untuk toggle.\n\n' +
+              'Ketik "matrix" di Command Prompt (cmd.exe) atau jalankan lagi untuk toggle.\n\n' +
               'Terima kasih sudah menjelajahi portofolio Rizky Alviando!',
             buttons: ['Keren!', 'Matikan Matrix'],
           }).then((choice) => {
@@ -1511,7 +1608,7 @@ function buildShellDOM(rootEl) {
   // Desktop container
   const desktop = document.createElement('main');
   desktop.className = `os-desktop wp-${state.wallpaper}`;
-  desktop.setAttribute('aria-label', 'RizkyOS 95 Desktop');
+  desktop.setAttribute('aria-label', 'RizkyOS XP Desktop');
 
   const matrixCanvas = document.createElement('canvas');
   matrixCanvas.className = 'os-matrix-canvas';
@@ -1533,20 +1630,76 @@ function buildShellDOM(rootEl) {
   desktop.appendChild(marquee);
   desktop.appendChild(windowsLayer);
 
-  // Start Menu
+  // Authentic Two-Column Windows XP Start Menu
   const startMenu = document.createElement('nav');
   startMenu.className = 'os-start-menu';
   startMenu.setAttribute('aria-label', 'Start Menu');
 
-  const banner = document.createElement('div');
-  banner.className = 'os-start-banner';
-  banner.innerHTML = '<div class="os-start-banner-text"><strong>RizkyOS</strong> 95</div>';
+  const startHeader = document.createElement('div');
+  startHeader.className = 'os-xp-start-header';
+  startHeader.innerHTML =
+    `<img class="os-xp-user-avatar" src="assets/images/IMG-20250903-WA0024.jpg" alt="Rizky Alviando" width="42" height="42">` +
+    `<div class="os-xp-user-meta">` +
+    `<span class="os-xp-user-name">Rizky Alviando</span>` +
+    `<span class="os-xp-user-role">AI Engineer</span>` +
+    `</div>`;
+
+  const orangeLine = document.createElement('div');
+  orangeLine.className = 'os-xp-start-orange-line';
+
+  const startBody = document.createElement('div');
+  startBody.className = 'os-xp-start-body';
+
+  const startLeft = document.createElement('div');
+  startLeft.className = 'os-xp-start-left';
 
   const startList = document.createElement('div');
-  startList.className = 'os-start-list';
+  startList.className = 'os-xp-start-right os-start-list';
 
-  startMenu.appendChild(banner);
-  startMenu.appendChild(startList);
+  startBody.appendChild(startLeft);
+  startBody.appendChild(startList);
+
+  const startFooter = document.createElement('div');
+  startFooter.className = 'os-xp-start-footer';
+
+  const logOffBtn = document.createElement('button');
+  logOffBtn.type = 'button';
+  logOffBtn.className = 'os-xp-footer-btn';
+  logOffBtn.innerHTML = `<span class="os-xp-footer-badge logoff" aria-hidden="true">&#8635;</span><span>Log Off</span>`;
+  logOffBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sound.playClick();
+    closeStartMenu();
+    RizkyOS.showDialog({
+      title: 'Log Off RizkyOS XP',
+      icon: 'computer',
+      message: 'Ingin memutar ulang boot screen Windows XP & Welcome Screen, atau kembali ke desktop?',
+      buttons: ['Replay Welcome / Reboot', 'Cancel'],
+    }).then((choice) => {
+      if (choice === 'Replay Welcome / Reboot') {
+        RizkyOS.rebootOS();
+      }
+    });
+  });
+
+  const turnOffBtn = document.createElement('button');
+  turnOffBtn.type = 'button';
+  turnOffBtn.className = 'os-xp-footer-btn';
+  turnOffBtn.innerHTML = `<span class="os-xp-footer-badge turnoff" aria-hidden="true">&#9211;</span><span>Turn Off Computer...</span>`;
+  turnOffBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sound.playClick();
+    closeStartMenu();
+    RizkyOS.showShutdownDialog();
+  });
+
+  startFooter.appendChild(logOffBtn);
+  startFooter.appendChild(turnOffBtn);
+
+  startMenu.appendChild(startHeader);
+  startMenu.appendChild(orangeLine);
+  startMenu.appendChild(startBody);
+  startMenu.appendChild(startFooter);
 
   // Context Menu
   const contextMenu = document.createElement('div');
@@ -1558,10 +1711,10 @@ function buildShellDOM(rootEl) {
     { label: 'Refresh', icon: 'computer', action: 'refresh' },
     { divider: true },
     { label: 'Open RizkyBot AI', icon: 'messenger', appId: 'messenger' },
-    { label: 'Open MS-DOS Prompt', icon: 'dos', appId: 'terminal' },
+    { label: 'Open Command Prompt', icon: 'dos', appId: 'terminal' },
     { divider: true },
     { label: 'Display Properties', icon: 'display', appId: 'display' },
-    { label: 'About RizkyOS 95', icon: 'info', action: 'about' },
+    { label: 'About RizkyOS XP', icon: 'info', action: 'about' },
   ];
 
   for (const ci of ctxItems) {
@@ -1594,7 +1747,7 @@ function buildShellDOM(rootEl) {
   startBtn.className = 'os-start-btn';
   startBtn.setAttribute('aria-haspopup', 'true');
   startBtn.setAttribute('aria-expanded', 'false');
-  startBtn.innerHTML = `${getIconSVG('start', 18)}<span>Start</span>`;
+  startBtn.innerHTML = `${getIconSVG('start', 19)}<span>start</span>`;
   startBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     toggleStartMenu();
@@ -1607,9 +1760,9 @@ function buildShellDOM(rootEl) {
   const quickLaunch = document.createElement('div');
   quickLaunch.className = 'os-quick-launch';
   const qlApps = [
-    { appId: 'messenger', icon: 'messenger', title: 'RizkyBot AI Messenger' },
-    { appId: 'browser', icon: 'ie', title: 'Internet Explorer 4.0' },
-    { appId: 'terminal', icon: 'dos', title: 'MS-DOS Prompt' },
+    { appId: 'messenger', icon: 'messenger', title: 'Windows Live Messenger (RizkyBot AI)' },
+    { appId: 'browser', icon: 'ie', title: 'Internet Explorer 6' },
+    { appId: 'terminal', icon: 'dos', title: 'Command Prompt (cmd.exe)' },
   ];
   for (const ql of qlApps) {
     const qBtn = document.createElement('button');
@@ -1687,12 +1840,12 @@ function buildShellDOM(rootEl) {
   taskbar.appendChild(taskbarWindows);
   taskbar.appendChild(tray);
 
-  // Classic Win95 #ffffe1 1px-black tooltip element
+  // Classic XP #ffffe1 1px-black tooltip element
   const tooltipEl = document.createElement('div');
   tooltipEl.className = 'os-tooltip';
   tooltipEl.setAttribute('role', 'tooltip');
 
-  // BSOD Overlay
+  // Authentic Windows XP Stop Error BSOD Overlay
   const bsod = document.createElement('div');
   bsod.className = 'os-bsod';
   bsod.setAttribute('role', 'alertdialog');
@@ -1700,13 +1853,16 @@ function buildShellDOM(rootEl) {
   bsod.innerHTML = `
     <div class="os-bsod-inner">
       <div class="os-bsod-center">
-        <div class="os-bsod-badge">RizkyOS 95</div>
+        <div class="os-bsod-badge">RizkyOS XP Professional SP3</div>
       </div>
-      <p>A fatal exception 0E has occurred at 0028:C0011E36 in VXD RIZKY_AI(01) + 00010E36. The current coffee level will be terminated.</p>
-      <p>*  Press any key or click anywhere to return to RizkyOS 95.<br>
-         *  Tip: Do not train a 70B LLM on a 1995 Pentium MMX without CUDA.<br>
-         *  Status: No portfolio data was harmed during this nostalgia trip.</p>
-      <div class="os-bsod-prompt">Press any key or click to continue <span class="os-bios-cursor"></span></div>
+      <p>A problem has been detected and RizkyOS XP has been shut down to prevent damage to your 2009 CRT computer.</p>
+      <p>COFFEE_LEVEL_CRITICAL_EXCEPTION in RIZKY_AI.SYS</p>
+      <p>Technical information:<br>
+         *** STOP: 0x0000007E (0xC0000005, 0x8054B2A1, 0xF78D2009, 0x00000000)<br>
+         *** RIZKY_AI.SYS - Address F78D2009 base at F78D0000, DateStamp 4a5b2009</p>
+      <p>* Tip: Do not fine-tune a 70B LLM on a 2009 Core 2 Quad tower with 2GB DDR2.<br>
+         * Status: No portfolio data was harmed during this nostalgia trip.</p>
+      <div class="os-bsod-prompt">Press any key or click anywhere to return to RizkyOS XP <span class="os-bios-cursor"></span></div>
     </div>
   `;
   bsod.addEventListener('click', () => {
@@ -1732,6 +1888,7 @@ function buildShellDOM(rootEl) {
   state.marqueeEl = marquee;
   state.windowsLayerEl = windowsLayer;
   state.startMenuEl = startMenu;
+  state.startLeftEl = startLeft;
   state.startListEl = startList;
   state.contextMenuEl = contextMenu;
   state.taskbarEl = taskbar;
@@ -1751,7 +1908,7 @@ function buildShellDOM(rootEl) {
 
 export const RizkyOS = {
   /**
-   * Initialize the entire RizkyOS 95 desktop environment inside `rootEl`.
+   * Initialize the entire RizkyOS XP desktop environment inside `rootEl`.
    */
   init({ rootEl, desktopIcons = [], startMenu = null, onBootComplete = null } = {}) {
     const targetRoot = rootEl || document.getElementById('os-root');
@@ -1778,6 +1935,7 @@ export const RizkyOS = {
 
     buildShellDOM(targetRoot);
     renderDesktopIcons();
+    renderPinnedStartItems();
     renderStartMenuItems(state.startMenuConfig);
     attachDesktopInteractions();
     attachGlobalListeners();
@@ -1851,7 +2009,7 @@ export const RizkyOS = {
       this.showDialog({
         title: 'Program Not Found',
         icon: 'error',
-        message: `Cannot find application "${appId}".\nPastikan modul aplikasi sudah terdaftar di RizkyOS 95.`,
+        message: `Cannot find application "${appId}".\nPastikan modul aplikasi sudah terdaftar di RizkyOS XP.`,
         buttons: ['OK'],
       });
       return null;
@@ -2257,9 +2415,9 @@ export const RizkyOS = {
   },
 
   /**
-   * Show an authentic modal Windows 95 dialog and return a Promise of the clicked button label.
+   * Show an authentic modal Windows XP Luna dialog and return a Promise of the clicked button label.
    */
-  showDialog({ title = 'RizkyOS 95', message = '', icon = 'info', buttons = ['OK'] } = {}) {
+  showDialog({ title = 'RizkyOS XP', message = '', icon = 'info', buttons = ['OK'] } = {}) {
     return new Promise((resolve) => {
       const btnList = Array.isArray(buttons) && buttons.length > 0 ? buttons : ['OK'];
       if (icon === 'error' || icon === 'warning') {
@@ -2284,10 +2442,14 @@ export const RizkyOS = {
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.className = 'os-win-ctrl';
+      closeBtn.dataset.action = 'close';
       closeBtn.setAttribute('aria-label', 'Close');
       closeBtn.innerHTML = CTRL_GLYPHS.close;
       titlebar.appendChild(titleSpan);
       titlebar.appendChild(closeBtn);
+
+      const inner = document.createElement('div');
+      inner.className = 'os-dialog-inner';
 
       const content = document.createElement('div');
       content.className = 'os-dialog-content';
@@ -2348,9 +2510,10 @@ export const RizkyOS = {
         finish(btnList[btnList.length - 1]);
       });
 
+      inner.appendChild(content);
+      inner.appendChild(actions);
       dialog.appendChild(titlebar);
-      dialog.appendChild(content);
-      dialog.appendChild(actions);
+      dialog.appendChild(inner);
       backdrop.appendChild(dialog);
 
       (state.shellEl || document.body).appendChild(backdrop);
@@ -2362,10 +2525,10 @@ export const RizkyOS = {
   },
 
   /**
-   * Apply and persist a desktop wallpaper ('teal', 'clouds', 'matrix', 'batik', 'navy').
+   * Apply and persist a desktop wallpaper ('bliss', 'olive', 'silver', 'teal', 'matrix').
    */
   setWallpaper(id) {
-    const clean = VALID_WALLPAPERS.includes(id) ? id : 'teal';
+    const clean = VALID_WALLPAPERS.includes(id) ? id : 'bliss';
     state.wallpaper = clean;
     writeStorage(STORAGE_WP, clean);
 
@@ -2430,7 +2593,7 @@ export const RizkyOS = {
   },
 
   /**
-   * Trigger classic Windows 95 Blue Screen of Death gag (press any key or click to recover).
+   * Trigger classic Windows XP Blue Screen of Death gag (press any key or click to recover).
    */
   triggerBSOD() {
     closeStartMenu();
@@ -2459,7 +2622,7 @@ export const RizkyOS = {
   },
 
   /**
-   * Replay the full BIOS POST & Windows 95 splash boot sequence.
+   * Replay the full 2009 Tower POST, Windows XP Boot & Welcome sequence.
    */
   rebootOS() {
     closeStartMenu();
@@ -2479,7 +2642,7 @@ export const RizkyOS = {
   },
 
   /**
-   * Reset all dragged desktop icons back into the clean Win95 column grid.
+   * Reset all dragged desktop icons back into the clean desktop column grid.
    */
   arrangeIcons() {
     if (!state.iconsLayerEl) return;
@@ -2491,7 +2654,7 @@ export const RizkyOS = {
   },
 
   /**
-   * Brief classic Win95 desktop refresh blink.
+   * Brief classic desktop refresh blink.
    */
   refreshDesktop() {
     if (!state.iconsLayerEl) return;
@@ -2503,15 +2666,15 @@ export const RizkyOS = {
   },
 
   /**
-   * Show classic About RizkyOS 95 dialog.
+   * Show classic About RizkyOS XP dialog.
    */
   showAboutDialog() {
     return this.showDialog({
-      title: 'About RizkyOS 95',
+      title: 'About RizkyOS XP',
       icon: 'computer',
       message:
-        'RizkyOS 95 - Interactive Desktop Portfolio\n' +
-        'Version 4.00.950 (AI Engineer Edition)\n\n' +
+        'RizkyOS XP - Interactive Desktop Portfolio\n' +
+        'Version 5.1 (Windows XP Professional SP3, 2009 CRT Edition)\n\n' +
         'Built for Rizky Alviando\n' +
         'AI Engineer (DJED Komdigi) | S1 Matematika ITS (Cum Laude, IPK 3.67)\n\n' +
         'Powered by Vanilla ES Modules, FastAPI, Groq LLM & Web Audio.',
@@ -2520,16 +2683,16 @@ export const RizkyOS = {
   },
 
   /**
-   * Show classic Shut Down RizkyOS 95 dialog (Restart BIOS / BSOD Gag / Cancel).
+   * Show classic Turn Off Computer dialog (Restart BIOS / BSOD Gag / Cancel).
    */
   async showShutdownDialog() {
     const choice = await this.showDialog({
-      title: 'Shut Down RizkyOS 95',
+      title: 'Turn Off Computer',
       icon: 'shutdown',
       message:
-        'Apa yang ingin Anda lakukan dengan RizkyOS 95?\n\n' +
-        '- Restart BIOS: Putar ulang urutan Award BIOS POST & Win95 Splash\n' +
-        '- BSOD Gag: Picu layar biru klasik RIZKY_AI.VXD\n' +
+        'Apa yang ingin Anda lakukan dengan RizkyOS XP?\n\n' +
+        '- Restart BIOS: Putar ulang urutan 2009 Tower POST, XP Boot & Welcome Screen\n' +
+        '- BSOD Gag: Picu layar biru klasik RIZKY_AI.SYS\n' +
         '- Cancel: Kembali ke desktop',
       buttons: ['Restart BIOS', 'BSOD Gag', 'Cancel'],
     });

@@ -1,5 +1,5 @@
 /**
- * RizkyOS 95 - Retro Web Audio Synthesizer & Sound Manager
+ * RizkyOS XP - Windows XP Era Web Audio Synthesizer & Sound Manager
  * Lazy AudioContext unlocked on first user gesture; completely safe if blocked.
  */
 
@@ -110,27 +110,27 @@ function emitSoundChange() {
 
 export const sound = {
   /**
-   * Nostalgic Brian-Eno-inspired Windows 95 startup bloom chord (~1.7s).
+   * Gentle Windows XP inspired startup chime (Eb5 -> Bb4 -> F4 -> Bb4 over warm Eb major pad).
    */
   playStartup() {
     if (muted) return;
     const ctx = getContext();
     if (!ctx) return;
 
-    // Warm nostalgic chord swell: Eb4 - Bb4 - G5 -> F4 - C5 - A5 -> Eb4 - G4 - Bb4 - D5 - G5
     const notes = [
-      // Opening lush shimmer
-      { freq: 311.13, type: 'triangle', startOffset: 0.0, duration: 0.75, gain: 0.055, attack: 0.08 },
-      { freq: 466.16, type: 'sine',     startOffset: 0.06, duration: 0.7,  gain: 0.05,  attack: 0.08 },
-      { freq: 622.25, type: 'sine',     startOffset: 0.14, duration: 0.65, gain: 0.045, attack: 0.07 },
-      // Mid rising chime
-      { freq: 698.46, type: 'triangle', startOffset: 0.34, duration: 0.65, gain: 0.05,  attack: 0.05 },
-      { freq: 932.33, type: 'sine',     startOffset: 0.46, duration: 0.75, gain: 0.04,  attack: 0.06 },
-      // Warm resolving major-9 pad
-      { freq: 311.13, type: 'sine',     startOffset: 0.68, duration: 1.05, gain: 0.06,  attack: 0.12 },
-      { freq: 392.00, type: 'triangle', startOffset: 0.72, duration: 1.0,  gain: 0.045, attack: 0.12 },
-      { freq: 587.33, type: 'sine',     startOffset: 0.78, duration: 0.95, gain: 0.04,  attack: 0.12 },
-      { freq: 783.99, type: 'sine',     startOffset: 0.84, duration: 0.9,  gain: 0.035, attack: 0.10 },
+      // Warm sustained Eb major pad
+      { freq: 155.56, type: 'sine',     startOffset: 0.0,  duration: 1.55, gain: 0.045, attack: 0.10 },
+      { freq: 233.08, type: 'triangle', startOffset: 0.02, duration: 1.45, gain: 0.032, attack: 0.10 },
+      { freq: 311.13, type: 'sine',     startOffset: 0.05, duration: 1.35, gain: 0.036, attack: 0.09 },
+      // Iconic 4-note XP bell motif: Eb5 -> Bb4 -> F4 -> Bb4
+      { freq: 622.25, type: 'sine',     startOffset: 0.0,  duration: 0.55, gain: 0.06,  attack: 0.012 },
+      { freq: 1244.5, type: 'sine',     startOffset: 0.0,  duration: 0.30, gain: 0.018, attack: 0.010 },
+      { freq: 466.16, type: 'sine',     startOffset: 0.24, duration: 0.52, gain: 0.055, attack: 0.012 },
+      { freq: 349.23, type: 'triangle', startOffset: 0.48, duration: 0.60, gain: 0.05,  attack: 0.015 },
+      { freq: 466.16, type: 'sine',     startOffset: 0.72, duration: 0.95, gain: 0.06,  attack: 0.020 },
+      // Shimmering Eb5 + G5 resolution
+      { freq: 622.25, type: 'sine',     startOffset: 0.80, duration: 0.90, gain: 0.038, attack: 0.040 },
+      { freq: 783.99, type: 'sine',     startOffset: 0.86, duration: 0.85, gain: 0.028, attack: 0.050 },
     ];
 
     for (const n of notes) {
@@ -139,70 +139,70 @@ export const sound = {
   },
 
   /**
-   * Subtle crisp tactile Win95 UI click.
+   * Classic Windows XP Explorer soft tactile click.
    */
   playClick() {
     if (muted) return;
     const ctx = getContext();
     if (!ctx) return;
     playTone(ctx, {
-      freq: 1350,
-      endFreq: 520,
+      freq: 1450,
+      endFreq: 580,
       type: 'triangle',
-      duration: 0.022,
-      gain: 0.05,
+      duration: 0.02,
+      gain: 0.045,
       attack: 0.002,
     });
   },
 
   /**
-   * Classic soft ascending window open tone.
+   * Soft ascending window open tone.
    */
   playOpen() {
     if (muted) return;
     const ctx = getContext();
     if (!ctx) return;
-    playTone(ctx, { freq: 440, type: 'triangle', startOffset: 0,    duration: 0.06, gain: 0.045, attack: 0.005 });
-    playTone(ctx, { freq: 660, type: 'sine',     startOffset: 0.04, duration: 0.08, gain: 0.045, attack: 0.005 });
+    playTone(ctx, { freq: 466.16, type: 'sine', startOffset: 0,     duration: 0.06, gain: 0.04, attack: 0.005 });
+    playTone(ctx, { freq: 698.46, type: 'sine', startOffset: 0.038, duration: 0.08, gain: 0.04, attack: 0.005 });
   },
 
   /**
-   * Classic soft descending window close tone.
+   * Soft descending window close tone.
    */
   playClose() {
     if (muted) return;
     const ctx = getContext();
     if (!ctx) return;
-    playTone(ctx, { freq: 540, type: 'triangle', startOffset: 0,    duration: 0.055, gain: 0.045, attack: 0.004 });
-    playTone(ctx, { freq: 330, type: 'sine',     startOffset: 0.038, duration: 0.075, gain: 0.04,  attack: 0.004 });
+    playTone(ctx, { freq: 587.33, type: 'sine', startOffset: 0,     duration: 0.055, gain: 0.04,  attack: 0.004 });
+    playTone(ctx, { freq: 392.00, type: 'sine', startOffset: 0.038, duration: 0.075, gain: 0.036, attack: 0.004 });
   },
 
   /**
-   * Cheerful retro Messenger incoming message chime.
+   * Classic MSN / Windows Live Messenger incoming message chime.
    */
   playMessage() {
     if (muted) return;
     const ctx = getContext();
     if (!ctx) return;
-    playTone(ctx, { freq: 783.99,  type: 'sine',     startOffset: 0,     duration: 0.09, gain: 0.055, attack: 0.005 });
-    playTone(ctx, { freq: 1046.50, type: 'triangle', startOffset: 0.075, duration: 0.14, gain: 0.055, attack: 0.005 });
-    playTone(ctx, { freq: 1318.51, type: 'sine',     startOffset: 0.14,  duration: 0.16, gain: 0.04,  attack: 0.006 });
+    playTone(ctx, { freq: 783.99,  type: 'sine',     startOffset: 0,     duration: 0.09, gain: 0.052, attack: 0.005 });
+    playTone(ctx, { freq: 1046.50, type: 'triangle', startOffset: 0.075, duration: 0.14, gain: 0.052, attack: 0.005 });
+    playTone(ctx, { freq: 1318.51, type: 'sine',     startOffset: 0.14,  duration: 0.16, gain: 0.038, attack: 0.006 });
   },
 
   /**
-   * Iconic Windows 95 "Chord" error thud.
+   * Iconic Windows XP Critical Stop error chord.
    */
   playError() {
     if (muted) return;
     const ctx = getContext();
     if (!ctx) return;
-    playTone(ctx, { freq: 196.00, type: 'sawtooth', startOffset: 0,     duration: 0.24, gain: 0.045, attack: 0.006 });
-    playTone(ctx, { freq: 233.08, type: 'triangle', startOffset: 0.008, duration: 0.24, gain: 0.05,  attack: 0.006 });
-    playTone(ctx, { freq: 293.66, type: 'sine',     startOffset: 0.014, duration: 0.26, gain: 0.05,  attack: 0.006 });
+    playTone(ctx, { freq: 185.00, type: 'sawtooth', startOffset: 0,     duration: 0.22, gain: 0.04,  attack: 0.005 });
+    playTone(ctx, { freq: 246.94, type: 'triangle', startOffset: 0.008, duration: 0.24, gain: 0.048, attack: 0.006 });
+    playTone(ctx, { freq: 293.66, type: 'sine',     startOffset: 0.014, duration: 0.26, gain: 0.048, attack: 0.006 });
   },
 
   /**
-   * Classic PC-speaker / arcade beep (used by BIOS POST, MS-DOS, and games).
+   * Classic PC-speaker / arcade beep (used by BIOS POST, cmd.exe, and games).
    * @param {number} [freq=800]
    * @param {number} [duration=0.08]
    */
@@ -216,7 +216,7 @@ export const sound = {
       freq: safeFreq,
       type: 'square',
       duration: safeDur,
-      gain: 0.04,
+      gain: 0.038,
       attack: 0.003,
     });
   },
